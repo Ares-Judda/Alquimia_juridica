@@ -10,6 +10,7 @@ export function Footer() {
           <Link href="/nosotros/equipo">Equipo</Link>
           <Link href="/servicios">Servicios jurídicos</Link>
           <Link href="/peritajes">Peritajes</Link>
+          <Link href="/capacitacion">Capacitación y eventos</Link>
           <Link href="/#contacto">Contacto</Link>
         </nav>
         <p>Alquimia Jurídica</p>

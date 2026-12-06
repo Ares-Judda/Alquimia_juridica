@@ -4,5 +4,6 @@ export const navigation = [
   { label: "Peritajes", href: "/peritajes" },
   { label: "Metodología", href: "/#metodologia" },
   { label: "Nosotros", href: "/nosotros" },
+  { label: "Capacitación", href: "/capacitacion" },
   { label: "Contacto", href: "/#contacto" },
 ] as const;

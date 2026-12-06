@@ -1,3 +1,4 @@
+import { TrainingPreview } from "@/src/features/training/components/training-sections";
 import Link from "next/link";
 import { InstitutionalPreview } from "@/src/features/institutional/components/institutional-sections";
 import { ArrowRight, Scale, FlaskConical, FileSearch, Search, Microscope, ClipboardList, ShieldCheck } from "lucide-react";
@@ -39,6 +40,7 @@ export function HomeSections() {
         </div>
       </section>
       <InstitutionalPreview />
+      <TrainingPreview />
       <section id="contacto" className="dark-section section-spacing" aria-labelledby="contact-heading">
         <div className="site-container about-copy">
           <p className="eyebrow">Contacto</p><h2 id="contact-heading">Hablemos de tu caso.</h2><p>Mientras incorporamos los canales de atención oficiales, puedes consultar la página anterior del despacho.</p><a className="button button-gold" href="https://serviciosjuridicopericiales.es.tl/">Consultar sitio anterior <ArrowRight size={18} aria-hidden="true" /></a>

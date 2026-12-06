@@ -6,7 +6,15 @@ export function HeroSection() {
   return (
     <section id="inicio" className="hero hero-cinematic" aria-labelledby="hero-heading">
       <div className="hero-art" aria-hidden="true">
-        <Image src="/images/hero/legal-forensic-cinematic.webp" alt="" fill sizes="100vw" fetchPriority="high" className="hero-image" />
+        <Image
+          src="/images/hero/legal-forensic-cinematic.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
+          className="hero-image"
+        />
       </div>
       <div className="hero-shade" aria-hidden="true" />
       <div className="hero-emblem" aria-hidden="true">

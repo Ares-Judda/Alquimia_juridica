@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-MX" className={`${inter.variable} ${cormorant.variable}`}>
+    <html lang="es-MX" className={`${inter.variable} ${cormorant.variable}`} data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#contenido">Saltar al contenido</a>
         <Header />
