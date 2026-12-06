@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/src/lib/seo/metadata";
 import Link from "next/link";
 import { ArrowRight, Scale, FileText, Car, Landmark } from "lucide-react";
 import { legalServices } from "@/src/content/services";
 import { ServicePageHeading } from "@/src/features/services/components/service-page-heading";
 
-export const metadata: Metadata = { title: "Servicios jurídicos", description: "Conoce las áreas de orientación jurídica, contratos, convenios y gestiones de Alquimia Jurídica." };
+export const metadata: Metadata = createPageMetadata({ title: "Servicios jurídicos", description: "Conoce las áreas de orientación jurídica, contratos, convenios y gestiones de Alquimia Jurídica.", path: "/servicios" });
 const icons = [Scale, FileText, Car, Landmark];
 
 export default function LegalServicesPage() {

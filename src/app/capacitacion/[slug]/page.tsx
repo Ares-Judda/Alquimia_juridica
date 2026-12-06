@@ -1,4 +1,6 @@
+import { BreadcrumbJsonLd } from "@/src/components/seo/structured-data";
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/src/lib/seo/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
@@ -11,7 +13,7 @@ export function generateStaticParams() { return trainingEvents.map(({ slug }) =>
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const event = findTrainingEvent((await params).slug);
   if (!event) notFound();
-  return { title: event.title, description: event.description };
+  return createPageMetadata({ title: event.title, description: event.description, path: `/capacitacion/${event.slug}` });
 }
 
 export default async function TrainingDetailPage({ params }: Props) {
@@ -19,6 +21,7 @@ export default async function TrainingDetailPage({ params }: Props) {
   if (!event) notFound();
   const isArchive = event.status === "archive";
   return <main id="contenido" tabIndex={-1}>
+      <BreadcrumbJsonLd items={[{ name: "Inicio", path: "/" }, { name: "Capacitación", path: "/capacitacion" }, { name: event.title, path: `/capacitacion/${event.slug}` }]} />
     <ServicePageHeading title={event.title} description={event.description} parent={{ label: "Capacitación", href: "/capacitacion" }} />
     <section className="light-section section-spacing" aria-labelledby="program-heading"><div className="site-container detail-grid">
       <article className="detail-copy"><p className="eyebrow">{isArchive ? "Archivo académico" : "Programa académico"}</p><h2 id="program-heading">Contenido temático</h2>

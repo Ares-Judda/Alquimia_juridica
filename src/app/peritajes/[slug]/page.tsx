@@ -1,4 +1,6 @@
+import { BreadcrumbJsonLd } from "@/src/components/seo/structured-data";
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/src/lib/seo/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
@@ -14,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = findForensicService((await params).slug);
   if (!service) notFound();
-  return { title: service.title, description: service.description };
+  return createPageMetadata({ title: service.title, description: service.description, path: `/peritajes/${service.slug}` });
 }
 
 export default async function ForensicDetailPage({ params }: Props) {
@@ -22,6 +24,7 @@ export default async function ForensicDetailPage({ params }: Props) {
   if (!service) notFound();
   return (
     <main id="contenido" tabIndex={-1}>
+      <BreadcrumbJsonLd items={[{ name: "Inicio", path: "/" }, { name: "Peritajes", path: "/peritajes" }, { name: service.title, path: `/peritajes/${service.slug}` }]} />
       <ServicePageHeading title={service.title} description={service.description} parent={{ label: "Peritajes", href: "/peritajes" }} />
       <section className="light-section section-spacing" aria-labelledby="scope-heading">
         <div className="site-container detail-grid">

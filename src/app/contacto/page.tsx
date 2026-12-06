@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/src/lib/seo/metadata";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -9,7 +10,7 @@ import { getContactConfig } from "@/src/features/contact/lib/contact-config";
 import { isContactArea, isValidSpecialty } from "@/src/features/contact/lib/contact-options";
 import styles from "@/src/features/contact/components/contact.module.css";
 
-export const metadata: Metadata = { title: "Contacto y atención profesional", description: "Solicita información sobre asesoría jurídica, especialidades periciales y capacitación de Alquimia Jurídica." };
+export const metadata: Metadata = createPageMetadata({ title: "Contacto y atención profesional", description: "Solicita información sobre asesoría jurídica, especialidades periciales y capacitación de Alquimia Jurídica.", path: "/contacto" });
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 async function ContactContent({ searchParams }: Props) {
   await connection();

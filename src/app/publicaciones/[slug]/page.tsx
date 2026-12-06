@@ -1,4 +1,6 @@
+import { BreadcrumbJsonLd } from "@/src/components/seo/structured-data";
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/src/lib/seo/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
@@ -12,7 +14,7 @@ export function generateStaticParams() { return publications.map(({ slug }) => (
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const publication = findPublication((await params).slug);
   if (!publication) notFound();
-  return { title: publication.title, description: publication.description };
+  return createPageMetadata({ title: publication.title, description: publication.description, path: `/publicaciones/${publication.slug}`, type: "article" });
 }
 
 export default async function PublicationDetailPage({ params }: Props) {
@@ -20,6 +22,7 @@ export default async function PublicationDetailPage({ params }: Props) {
   if (!publication) notFound();
   const related = publications.filter((item) => item.slug !== publication.slug).slice(0, 2);
   return <main id="contenido" tabIndex={-1}>
+      <BreadcrumbJsonLd items={[{ name: "Inicio", path: "/" }, { name: "Publicaciones", path: "/publicaciones" }, { name: publication.title, path: `/publicaciones/${publication.slug}` }]} />
     <ServicePageHeading title={publication.title} description={publication.description} parent={{ label: "Publicaciones", href: "/publicaciones" }} />
     <section className="light-section section-spacing" aria-label="Contenido de la publicación"><div className="site-container detail-grid">
       <article className={styles.article}>

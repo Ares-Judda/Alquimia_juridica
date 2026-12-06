@@ -1,0 +1,17 @@
+.panel {
+  display: grid;
+  place-items: center;
+  min-height: 64svh;
+  padding-block: clamp(3rem, 7vw, 7rem);
+  background: radial-gradient(ellipse at 50% 15%, #203a53, var(--navy) 72%);
+  color: var(--ivory);
+  border-bottom: 1px solid var(--gold);
+}
+.inner { max-width: 760px; text-align: center; }
+.inner > p:first-child { color: var(--gold-light); }
+.code { font-family: var(--font-cormorant), Georgia, serif; font-size: clamp(4rem, 12vw, 9rem); line-height: 1; color: var(--gold-light); margin-block: 1rem; }
+.inner h1 { font-size: clamp(2rem, 5vw, 4rem); font-weight: 600; line-height: 1.1; }
+.inner :global(.gold-rule) { margin-inline: auto; }
+.description { max-width: 55ch; margin-inline: auto; line-height: 1.8; color: #d1dbe5; }
+.actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
+.actions :focus-visible { outline-color: var(--gold-light); }

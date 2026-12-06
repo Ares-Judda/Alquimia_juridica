@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getSeoConfig, siteIdentity } from "@/src/config/seo";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { Header } from "@/src/components/layout/header";
 import { Footer } from "@/src/components/layout/footer";
@@ -10,14 +11,18 @@ const cormorant = Cormorant_Garamond({
   style: ["normal", "italic"], variable: "--font-cormorant", display: "swap",
 });
 
+const seo = getSeoConfig();
+
 export const metadata: Metadata = {
-  title: { default: "Alquimia Jurídica | Abogados y Peritos", template: "%s | Alquimia Jurídica" },
-  description: "Servicios jurídicos y periciales. Conocimiento del derecho, análisis técnico y estrategia profesional.",
+  title: { default: siteIdentity.fullName, template: "%s | Alquimia Jurídica" },
+  description: siteIdentity.description,
+  ...(seo.origin ? { metadataBase: new URL(seo.origin) } : {}),
+  robots: { index: seo.indexable, follow: true },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-MX" className={`${inter.variable} ${cormorant.variable}`} data-scroll-behavior="smooth">
+    <html lang="es-MX" data-scroll-behavior="smooth" className={`${inter.variable} ${cormorant.variable}`}>
       <body>
         <a className="skip-link" href="#contenido">Saltar al contenido</a>
         <Header />
