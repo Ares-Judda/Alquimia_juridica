@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Fingerprint, Scale, ShieldCheck, Microscope, LockKeyhole, MessageSquareText, UserRound } from "lucide-react";
-import { institutional, professionals } from "@/src/content/institutional";
+import { institutional, professionals } from "../../../content/institutional";
 import styles from "./institutional.module.css";
 
 const valueIcons = [ShieldCheck, Microscope, LockKeyhole, MessageSquareText] as const;
@@ -130,7 +130,7 @@ export function InstitutionalContact({ showTeamLink = false }: { showTeamLink?: 
         <h2 id="institutional-contact-heading">Conversemos sobre tu situación.</h2>
         <p>Conoce el alcance de nuestros servicios y solicita orientación.</p>
         <div className={styles.contactActions}>
-          <Link href="/#contacto" className="button button-gold">Solicitar información <ArrowRight size={18} aria-hidden="true" /></Link>
+          <Link href="/contacto" className="button button-gold">Solicitar información <ArrowRight size={18} aria-hidden="true" /></Link>
           {showTeamLink && <Link href="/nosotros/equipo" className="button button-outline">Conocer al equipo</Link>}
         </div>
       </div>

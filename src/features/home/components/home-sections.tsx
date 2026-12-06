@@ -1,7 +1,8 @@
-import { PublicationsPreview } from "@/src/features/publications/components/publication-sections";
-import { TrainingPreview } from "@/src/features/training/components/training-sections";
+import { AudiencePathways } from "./audience-pathways";
+import { PublicationsPreview } from "../../publications/components/publication-sections";
+import { TrainingPreview } from "../../training/components/training-sections";
 import Link from "next/link";
-import { InstitutionalPreview } from "@/src/features/institutional/components/institutional-sections";
+import { InstitutionalPreview } from "../../institutional/components/institutional-sections";
 import { ArrowRight, Scale, FlaskConical, FileSearch, Search, Microscope, ClipboardList, ShieldCheck } from "lucide-react";
 
 const services = [
@@ -19,6 +20,7 @@ const steps = [
 export function HomeSections() {
   return (
     <>
+      <AudiencePathways />
       <section id="servicios" className="light-section section-spacing" aria-labelledby="services-heading">
         <div className="site-container">
           <div className="section-heading"><p className="eyebrow">Nuestros servicios</p><h2 id="services-heading">Soluciones jurídicas y periciales integrales</h2></div>
