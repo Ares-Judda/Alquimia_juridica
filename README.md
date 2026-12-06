@@ -1,37 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Alquimia Jurídica — Abogados y Peritos
 
-## Getting Started
+Plataforma institucional de servicios jurídicos, peritajes, formación y publicaciones. Su identidad editorial combina azul institucional, marfil, dorado, temas claro y oscuro y movimiento progresivo accesible.
 
-First, run the development server:
+## Requisitos
 
-```bash
+- Node.js 24 LTS recomendado (el rango declarado admite Node 22.13+ de la rama 22 y Node 24 o superior; CI usa 24).
+- npm, Git y acceso a npm y Google Fonts para una instalación/compilación nueva.
+- Chromium de Playwright para pruebas de navegador. No se requiere una base de datos.
+
+## Desarrollo local (PowerShell)
+
+```powershell
+npm ci
+Copy-Item .env.example .env.local  # Solo si .env.local no existe.
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir <http://localhost:3000>. El formulario solo simula solicitudes en desarrollo con `CONTACT_DEV_MOCK=true`. No utilizar datos reales en las pruebas. No versionar `.env.local` ni compartir las claves.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Comandos
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando | Propósito |
+|---|---|
+| `npm run dev` | Servidor local. |
+| `npm run typecheck` | Genera tipos de rutas y valida TypeScript. |
+| `npm run lint` | ESLint sin advertencias. |
+| `npm run test:seo` | 11 comprobaciones del SEO técnico. |
+| `npm run test:unit` | Vitest; funciones puras y contacto con proveedores simulados. |
+| `npm run build` | Compilación de producción. |
+| `npm run start` | Ejecuta la compilación de producción. |
+| `npm run validate` | Tipos, lint, SEO, Vitest y build. |
+| `npm run test:e2e` | Navegación y flujos de usuario. |
+| `npm run test:a11y` | Auditoría automatizada de accesibilidad. |
+| `npm run test:browser` | Todas las pruebas de navegador. |
+| `npm run validate:all` | Validación más navegador. |
+| `npm run audit:prod` | Auditoría de dependencias de producción con umbral alto. |
 
-## Learn More
+Antes de las pruebas de navegador: `npx playwright install chromium`. Playwright inicia su propio servidor de desarrollo en el puerto 3100 con datos ficticios y credenciales vacías. No iniciar ese servidor manualmente. `npm run audit:prod` requiere conexión a npm y no sustituye la revisión de los avisos de todas las dependencias.
 
-To learn more about Next.js, take a look at the following resources:
+## Organización
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+src/
+  app/           Rutas, layouts, API y metadatos de Next.js
+  components/    Navegación, experiencia global y SEO compartido
+  config/        Identidad SEO y encabezados HTTP
+  content/       Catálogos y contenido editorial tipados
+  features/      Home, servicios, contacto, formación, publicaciones, institución
+  lib/           Funciones reutilizables de búsqueda y SEO
+public/          Recursos gráficos utilizados por la aplicación
+tests/           Pruebas unitarias, E2E y accesibilidad
+docs/            Arquitectura, seguridad, operación y trazabilidad
+.github/         CI y propuestas de actualización de dependencias
+scripts/         Comprobaciones SEO
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Documentación vigente
 
-## Deploy on Vercel
+- [Arquitectura y convenciones](docs/architecture.md)
+- [Seguridad y privacidad](docs/security.md)
+- [Operación y publicación](docs/operations.md)
+- [Criterios de aceptación](docs/quality/acceptance.md)
+- [Evidencia de la revisión](docs/quality/refactor-validation.md)
+- [Migración desde la entrega anterior](docs/migration.md)
+- [Inventario completo de cambios](docs/inventory.md)
+- [Historial de desarrollo](docs/history/README.md)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Estado de publicación
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# Alquimia_juridica
+El código está consolidado para validación local. La entrega no equivale a una auditoría externa, una certificación de seguridad o WCAG, ni autorización para desplegar. La publicación queda condicionada a una instalación limpia, CI verde, revisión de contenido y derechos de uso, credenciales oficiales, aviso de privacidad, protección contra abuso y mediciones de rendimiento. No se han realizado envíos reales ni cambios en GitHub desde esta revisión.

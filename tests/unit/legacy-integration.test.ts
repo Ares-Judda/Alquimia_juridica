@@ -15,11 +15,11 @@ describe("Integración IUSFORENCIS", () => {
   });
   it("conserva las siete especialidades y añade tres sin duplicados", () => {
     expect(forensicServices).toHaveLength(10);
-    expect(new Set(forensicServices.map(({slug}) => slug)).size).toBe(10);
+    expect(new Set(forensicServices.map(({ slug }) => slug)).size).toBe(10);
   });
   it("busca múltiples términos sin acentos y por alcance", () => {
-    expect(filterForensicServices(forensicServices, "firmas escritura", "documents").map(({slug}) => slug)).toContain("grafoscopia");
-    expect(filterForensicServices(forensicServices, "restos oseos", "identification").map(({slug}) => slug)).toContain("antropologia-forense");
+    expect(filterForensicServices(forensicServices, "firmas escritura", "documents").map(({ slug }) => slug)).toContain("grafoscopia");
+    expect(filterForensicServices(forensicServices, "restos oseos", "identification").map(({ slug }) => slug)).toContain("antropologia-forense");
     expect(filterForensicServices(forensicServices, "zzzz", "all")).toEqual([]);
   });
   it("conserva los diez principios y la atribución curricular", () => {

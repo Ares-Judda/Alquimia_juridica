@@ -3,10 +3,7 @@ import { getSecurityHeaders } from "./src/config/security-headers";
 
 const nextConfig: NextConfig = {
 
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
+  // Conserva la navegación parcial y el cargador Tailwind de la versión instalada.
   cacheComponents: true,
   poweredByHeader: false,
   partialPrefetching: true,

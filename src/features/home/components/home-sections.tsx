@@ -20,8 +20,8 @@ export function HomeSections() {
     <PublicationsPreview />
     <section id="contacto" className={`dark-section section-spacing ${styles.contact}`} aria-labelledby="contact-heading">
       <div className={`site-container ${styles.contactLayout}`} data-motion>
-        <div><p className="eyebrow">Contacto · Atención profesional</p><h2 id="contact-heading">Toda estrategia comienza<br/><em>con una conversación.</em></h2><p>Cuéntanos qué tipo de orientación necesitas. Te indicaremos los siguientes pasos según el servicio solicitado.</p></div>
-        <Link className="button button-gold" href="/contacto">Solicitar información <ArrowRight size={18} aria-hidden="true"/></Link>
+        <div><p className="eyebrow">Contacto · Atención profesional</p><h2 id="contact-heading">Toda estrategia comienza<br /><em>con una conversación.</em></h2><p>Cuéntanos qué tipo de orientación necesitas. Te indicaremos los siguientes pasos según el servicio solicitado.</p></div>
+        <Link className="button button-gold" href="/contacto">Solicitar información <ArrowRight size={18} aria-hidden="true" /></Link>
       </div>
     </section>
   </>;

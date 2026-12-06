@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, CalendarDays, Clock, GraduationCap, Search } from "lucide-react";
-import { trainingFormats, type TrainingEvent, type TrainingStatus } from "@/src/content/training";
+import { trainingFormats, type TrainingEvent } from "@/content/training";
+import { filterTrainingEvents, type TrainingFilter } from "../lib/training-search";
 import styles from "./training.module.css";
 
 const filters = [
@@ -12,20 +13,17 @@ const filters = [
   { value: "archive", label: "Archivo histórico" },
 ] as const;
 
-type Filter = "all" | TrainingStatus;
-const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
 export function TrainingCatalog({ events }: { readonly events: readonly TrainingEvent[] }) {
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<Filter>("all");
-  const term = normalize(query);
-  const results = events.filter((event) => (filter === "all" || event.status === filter) && normalize(`${event.title} ${event.description} ${trainingFormats[event.format]} ${event.topics.join(" ")}`).includes(term));
+  const [filter, setFilter] = useState<TrainingFilter>("all");
+  const results = filterTrainingEvents(events, query, filter);
   const hasUpcoming = events.some((event) => event.status === "upcoming");
   return (
     <section id="agenda" className="light-section section-spacing" aria-labelledby="training-catalog-heading">
       <div className="site-container">
         <div className="section-heading"><p className="eyebrow">Educación continua</p><h2 id="training-catalog-heading">Agenda y archivo académico</h2></div>
-        {!hasUpcoming && <div className={styles.notice}><CalendarDays size={26} aria-hidden="true" /><div><strong>Próximas convocatorias</strong><p>Por el momento no hay convocatorias publicadas. Consulta el archivo o solicita información sobre futuras actividades.</p></div><Link href="/#contacto" className="service-link">Solicitar información <ArrowRight size={17} aria-hidden="true" /></Link></div>}
+        {!hasUpcoming && <div className={styles.notice}><CalendarDays size={26} aria-hidden="true" /><div><strong>Próximas convocatorias</strong><p>Por el momento no hay convocatorias publicadas. Consulta el archivo o solicita información sobre futuras actividades.</p></div><Link href="/contacto" className="service-link">Solicitar información <ArrowRight size={17} aria-hidden="true" /></Link></div>}
         <div className="catalog-controls">
           <div className="catalog-search"><label htmlFor="training-search">Buscar actividad</label><div><Search size={19} aria-hidden="true" /><input id="training-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Ej. dactiloscopía, cursos..." /></div></div>
           <div className="catalog-filters" role="group" aria-label="Filtrar actividades por estado">{filters.map(({ value, label }) => <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>)}</div>

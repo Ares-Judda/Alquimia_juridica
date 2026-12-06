@@ -1,14 +1,10 @@
-import { forensicCategories, type ForensicService, type ServiceCategory } from "../../../content/services";
+import { forensicCategories, type ForensicService, type ServiceCategory } from "@/content/services";
+import { matchesSearch, searchTerms } from "@/lib/search/normalize";
 
-function normalize(value: string) {
-  return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("es-MX").trim();
-}
-
-export function filterForensicServices(items: readonly ForensicService[], query: string, category: ServiceCategory | "all") {
-  const terms = normalize(query).split(/\s+/).filter(Boolean);
-  return items.filter((item) => {
-    if (category !== "all" && item.category !== category) return false;
-    const text = normalize([item.title, item.description, forensicCategories[item.category], item.objective ?? "", ...item.scope, ...(item.examples ?? [])].join(" "));
-    return terms.every((term) => text.includes(term));
-  });
+export function filterForensicServices(
+  items: readonly ForensicService[], query: string, category: ServiceCategory | "all",
+): readonly ForensicService[] {
+  const terms = searchTerms(query);
+  return items.filter((item) => (category === "all" || item.category === category) &&
+    matchesSearch(terms, [item.title, item.description, forensicCategories[item.category], item.objective ?? "", ...item.scope, ...(item.examples ?? [])]));
 }

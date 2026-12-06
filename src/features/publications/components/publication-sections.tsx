@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, ExternalLink } from "lucide-react";
-import { legalResources, publications } from "@/src/content/publications";
+import { legalResources, publications } from "@/content/publications";
 import { PublicationCard } from "./publication-card";
 import styles from "./publications.module.css";
 

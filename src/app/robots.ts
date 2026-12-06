@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { absoluteSiteUrl, getSeoConfig } from "@/src/config/seo";
+import { absoluteSiteUrl, getSeoConfig } from "@/config/seo";
 
 export default function robots(): MetadataRoute.Robots {
   const { origin, indexable } = getSeoConfig();

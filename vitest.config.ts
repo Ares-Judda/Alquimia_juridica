@@ -5,11 +5,7 @@ const sourceRoot = fileURLToPath(new URL("./src/", import.meta.url));
 
 export default defineConfig({
   resolve: {
-    // Admite las dos convenciones de alias utilizadas en las fases anteriores.
-    alias: [
-      { find: /^@\/src\//, replacement: sourceRoot },
-      { find: /^@\//, replacement: sourceRoot },
-    ],
+    alias: { "@": sourceRoot },
   },
   test: {
     environment: "node",

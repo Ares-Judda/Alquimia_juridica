@@ -22,8 +22,6 @@ export function HomeMotion({ children }: Readonly<{ children: ReactNode }>) {
       // El contenido permanece legible incluso antes de iniciar las animaciones.
       intro.fromTo(heroItems, { y: 12 }, { y: 0, stagger: 0.09, clearProps: "transform" });
       if (crest) intro.fromTo(crest, { y: 9 }, { y: 0, clearProps: "transform" }, 0);
-
-
     });
 
     // El parallax se limita a pantallas amplias y dispositivos con puntero preciso.

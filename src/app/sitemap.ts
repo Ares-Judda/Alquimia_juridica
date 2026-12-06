@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { absoluteSiteUrl, getSeoConfig } from "@/src/config/seo";
-import { getPublicRoutes } from "@/src/lib/seo/routes";
+import { absoluteSiteUrl, getSeoConfig } from "@/config/seo";
+import { getPublicRoutes } from "@/lib/seo/routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const { origin, indexable } = getSeoConfig();

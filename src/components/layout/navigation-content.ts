@@ -29,8 +29,8 @@ function forensicSection(category: keyof typeof forensicCategories): NavigationS
 export const navigationGroups: readonly NavigationGroup[] = [
   {
     id: "legal", label: "Servicios", title: "Derecho con estrategia.", description: "Conoce las áreas de orientación jurídica y encuentra el siguiente paso para tu asunto.", href: "/servicios", action: "Ver servicios jurídicos", paths: ["/servicios"],
-    columns: [[{ title: "Áreas de atención", links: legalServices.map((service, index) => ({ label: service.title, href: `/contacto?area=legal&specialty=legal-${index + 1}`, description: service.description })) }],
-      [{ title: "Empieza aquí", links: [{ label: "Todos los servicios jurídicos", href: "/servicios", description: "Consulta el alcance de cada área." }, { label: "Nuestra metodología", href: "/#metodologia", description: "Conoce cómo abordamos cada asunto." }, { label: "Solicitar orientación", href: "/contacto?area=legal", description: "Cuéntanos qué tipo de atención necesitas." }] }]],
+    columns: [[{ title: "Áreas de atención", links: legalServices.map((service) => ({ label: service.title, href: `/contacto?area=legal&specialty=${service.id}`, description: service.description })) }],
+    [{ title: "Empieza aquí", links: [{ label: "Todos los servicios jurídicos", href: "/servicios", description: "Consulta el alcance de cada área." }, { label: "Nuestra metodología", href: "/#metodologia", description: "Conoce cómo abordamos cada asunto." }, { label: "Solicitar orientación", href: "/contacto?area=legal", description: "Cuéntanos qué tipo de atención necesitas." }] }]],
   },
   {
     id: "forensic", label: "Peritajes", title: "La evidencia importa.", description: "Explora el catálogo de especialidades y conoce el alcance de los análisis técnicos.", href: "/peritajes", action: "Ver catálogo pericial", paths: ["/peritajes"],

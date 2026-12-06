@@ -5,8 +5,10 @@ import { createPageMetadata } from "../../../lib/seo/metadata";
 import { ServicePageHeading } from "../../../features/services/components/service-page-heading";
 import { ProfessionalTeam, InstitutionalContact } from "../../../features/institutional/components/institutional-sections";
 
-export const metadata: Metadata = createPageMetadata({ title: "Equipo profesional",
-  description: "Conoce las áreas jurídica y pericial de Alquimia Jurídica y solicita orientación profesional.", path: "/nosotros/equipo" });
+export const metadata: Metadata = createPageMetadata({
+  title: "Equipo profesional",
+  description: "Conoce las áreas jurídica y pericial de Alquimia Jurídica y solicita orientación profesional.", path: "/nosotros/equipo"
+});
 
 export default function TeamPage() {
   return (

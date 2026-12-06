@@ -19,7 +19,7 @@ export function SiteExperience() {
     let scanFrame = 0;
     let pointerFrame = 0;
     let active: HTMLElement | null = null;
-    let point: PointerEvent | null = null;
+    let point: Pick<PointerEvent, "clientX" | "clientY" | "pointerType"> | null = null;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -72,7 +72,7 @@ export function SiteExperience() {
       active.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`);
       active.setAttribute("data-pointer-active", "");
     }
-    function move(event: PointerEvent) { if (!pointer.matches || reduced.matches) return; point = event; if (!pointerFrame) pointerFrame = requestAnimationFrame(updatePointer); }
+    function move(event: PointerEvent) { if (!pointer.matches || reduced.matches) return; point = { clientX: event.clientX, clientY: event.clientY, pointerType: event.pointerType }; if (!pointerFrame) pointerFrame = requestAnimationFrame(updatePointer); }
     function leave() { point = null; clearGlow(); }
     function onScroll() { requestProgress(); if (point && !pointerFrame && pointer.matches && !reduced.matches) pointerFrame = requestAnimationFrame(updatePointer); }
     function cancelMotion() { running.forEach(animation => animation.cancel()); running.clear(); }

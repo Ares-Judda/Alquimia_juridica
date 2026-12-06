@@ -1,10 +1,8 @@
 import "server-only";
-import type { ContactInput } from "./contact-schema";
-import { areaLabels, getSpecialties } from "./contact-options";
-import type { getContactConfig } from "./contact-config";
-
-type Config = ReturnType<typeof getContactConfig>;
-export async function verifyChallenge(token: string, config: Config) {
+import type { ContactInput } from "../lib/contact-schema";
+import { areaLabels, getSpecialties } from "../lib/contact-options";
+import type { ContactConfig } from "./contact-policy";
+export async function verifyChallenge(token: string, config: ContactConfig) {
   if (!token) return false;
   const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
     method: "POST", body: new URLSearchParams({ secret: config.secret, response: token }), cache: "no-store", signal: AbortSignal.timeout(8000),
@@ -13,7 +11,7 @@ export async function verifyChallenge(token: string, config: Config) {
   const result = await response.json() as { success?: boolean; hostname?: string; action?: string };
   return result.success === true && result.hostname === new URL(config.origin).hostname && result.action === "contact";
 }
-export async function sendContact(data: ContactInput, config: Config, reference: string) {
+export async function sendContact(data: ContactInput, config: ContactConfig, reference: string) {
   const specialty = getSpecialties(data.area).find(({ id }) => id === data.specialty)?.label || "Sin especificar";
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST", cache: "no-store", signal: AbortSignal.timeout(12000),

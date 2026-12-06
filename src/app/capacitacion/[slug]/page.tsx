@@ -33,7 +33,7 @@ async function TrainingDetailContent({ params }: Props) {
   if (!event) notFound();
   const isArchive = event.status === "archive";
   return <>
-      <BreadcrumbJsonLd items={[{ name: "Inicio", path: "/" }, { name: "Capacitación", path: "/capacitacion" }, { name: event.title, path: `/capacitacion/${event.slug}` }]} />
+    <BreadcrumbJsonLd items={[{ name: "Inicio", path: "/" }, { name: "Capacitación", path: "/capacitacion" }, { name: event.title, path: `/capacitacion/${event.slug}` }]} />
     <ServicePageHeading title={event.title} description={event.description} parent={{ label: "Capacitación", href: "/capacitacion" }} />
     <section className="light-section section-spacing" aria-labelledby="program-heading"><div className="site-container detail-grid">
       <article className="detail-copy"><p className="eyebrow">{isArchive ? "Archivo académico" : "Programa académico"}</p><h2 id="program-heading">Contenido temático</h2>
@@ -45,7 +45,7 @@ async function TrainingDetailContent({ params }: Props) {
       <aside className="detail-aside"><p className="eyebrow">Información de la actividad</p><h2>{isArchive ? "Edición histórica" : "Próxima convocatoria"}</h2>
         <dl className={styles.detailFacts}><div><dt>Tipo de actividad</dt><dd>{trainingFormats[event.format]}</dd></div><div><dt>Fecha</dt><dd>{event.dateLabel}</dd></div>{event.duration && <div><dt>Duración anunciada</dt><dd>{event.duration}</dd></div>}</dl>
         <p>{isArchive ? "Consulta con el despacho la posibilidad de futuras ediciones." : "Consulta la disponibilidad y condiciones con el despacho."}</p>
-        <Link className="button button-gold" href="/#contacto">Solicitar información <ArrowRight size={18} aria-hidden="true" /></Link>
+        <Link className="button button-gold" href="/contacto">Solicitar información <ArrowRight size={18} aria-hidden="true" /></Link>
       </aside>
     </div></section>
   </>;

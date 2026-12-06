@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { publicationCategories, type Publication } from "@/src/content/publications";
-import { filterPublications, type PublicationFilter } from "@/src/features/publications/lib/publication-search";
+import { publicationCategories, type Publication } from "@/content/publications";
+import { filterPublications, type PublicationFilter } from "@/features/publications/lib/publication-search";
 import { PublicationCard } from "./publication-card";
 import styles from "./publications.module.css";
 

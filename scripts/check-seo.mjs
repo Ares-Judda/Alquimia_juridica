@@ -32,7 +32,7 @@ function load(relative) {
       `Unexpected import: ${specifier}`
     );
 
-    const relativePath = specifier.slice(2).replace(/^src\//, "");
+    const relativePath = specifier.slice(2);
     return load(relativePath);
   });
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { absoluteSiteUrl, getSeoConfig, siteIdentity } from "@/src/config/seo";
+import { absoluteSiteUrl, getSeoConfig, siteIdentity } from "@/config/seo";
 
 type PageMetadataInput = {
   title: string;

@@ -35,7 +35,7 @@ export function LegacyProfessionalProfile() {
               <div><p className={styles.kicker}><span aria-hidden="true" /> Conocimiento y experiencia</p><h3>Trayectoria <em>curricular.</em></h3></div>
               <p>Antecedentes de formación, práctica especializada y participación en la comunidad profesional.</p>
             </div>
-            <p className={styles.notice}><Info size={19} strokeWidth={1.7} aria-hidden="true"/><span>Los cargos, acreditaciones y representaciones corresponden a antecedentes curriculares de archivo. Su vigencia actual está pendiente de verificación.</span></p>
+            <p className={styles.notice}><Info size={19} strokeWidth={1.7} aria-hidden="true" /><span>Los cargos, acreditaciones y representaciones corresponden a antecedentes curriculares de archivo. Su vigencia actual está pendiente de verificación.</span></p>
             <div className={styles.groups}>
               {legacyProfile.groups.map((group, index) => {
                 const Icon = groupIcons[index] ?? GraduationCap;

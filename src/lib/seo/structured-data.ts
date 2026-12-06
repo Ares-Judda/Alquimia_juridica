@@ -1,4 +1,4 @@
-import { absoluteSiteUrl, siteIdentity } from "@/src/config/seo";
+import { absoluteSiteUrl, siteIdentity } from "@/config/seo";
 
 export type Breadcrumb = Readonly<{ name: string; path: string }>;
 

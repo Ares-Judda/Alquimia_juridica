@@ -81,7 +81,7 @@ function HeaderNavigation({ pathname }: { pathname: string }) {
   return <header ref={headerRef} onBlur={handleBlur} className={`site-header ${styles.header}`}>
     <div className={styles.mainBar}>
       <Link href="/" className={styles.brand} aria-label="Alquimia Jurídica, inicio" onClick={closeAll}>
-        <Image src="/logos/crest-transparent.webp" width={323} height={421} sizes="48px" alt="" className={styles.crest}/>
+        <Image src="/logos/crest-transparent.webp" width={323} height={421} sizes="48px" alt="" className={styles.crest} />
         <span className={styles.brandCopy}><span className={styles.brandName}>Alquimia Jurídica</span><span className={styles.brandSubtitle}>Abogados y Peritos</span></span>
       </Link>
       <nav aria-label="Navegación principal" className={styles.desktopNav}>
@@ -90,32 +90,32 @@ function HeaderNavigation({ pathname }: { pathname: string }) {
           const active = group.paths.some(path => isNavigationPath(pathname, path));
           const open = desktopGroup === group.id;
           return <div key={group.id} className={styles.navGroup} onBlur={event => { if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) setDesktopGroup(previous => previous === group.id ? null : previous); }}>
-            <button ref={element => { groupTriggers.current[group.id] = element; }} type="button" className={styles.navLink} data-active={active || undefined} aria-expanded={open} aria-controls={`desktop-panel-${group.id}`} onClick={() => setDesktopGroup(previous => previous === group.id ? null : group.id)}>{group.label}<ChevronDown size={14} strokeWidth={1.7} aria-hidden="true"/></button>
-            <div id={`desktop-panel-${group.id}`} hidden={!open} className={styles.disclosure}>{open && <GroupPanel group={group} pathname={pathname} onNavigate={closeAll} mobile={false}/>}</div>
+            <button ref={element => { groupTriggers.current[group.id] = element; }} type="button" className={styles.navLink} data-active={active || undefined} aria-expanded={open} aria-controls={`desktop-panel-${group.id}`} onClick={() => setDesktopGroup(previous => previous === group.id ? null : group.id)}>{group.label}<ChevronDown size={14} strokeWidth={1.7} aria-hidden="true" /></button>
+            <div id={`desktop-panel-${group.id}`} hidden={!open} className={styles.disclosure}>{open && <GroupPanel group={group} pathname={pathname} onNavigate={closeAll} mobile={false} />}</div>
           </div>;
         })}
       </nav>
       <div className={styles.actions}>
-      <ThemeToggle />
-      <Link href="/contacto" className={styles.consult} aria-current={pathname === "/contacto" ? "page" : undefined} onClick={closeAll}><CalendarDays size={17} strokeWidth={1.7} aria-hidden="true"/><span>Solicitar consulta</span><ArrowUpRight size={15} aria-hidden="true"/></Link>
-      <button type="button" ref={mobileToggle} className={styles.mobileToggle} aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => { setMobileOpen(previous => !previous); setMobileGroup(null); }}>
-        <span>{mobileOpen ? "Cerrar" : "Menú"}</span>{mobileOpen ? <X size={22} aria-hidden="true"/> : <Menu size={22} aria-hidden="true"/>}
-      </button>
+        <ThemeToggle />
+        <Link href="/contacto" className={styles.consult} aria-current={pathname === "/contacto" ? "page" : undefined} onClick={closeAll}><CalendarDays size={17} strokeWidth={1.7} aria-hidden="true" /><span>Solicitar consulta</span><ArrowUpRight size={15} aria-hidden="true" /></Link>
+        <button type="button" ref={mobileToggle} className={styles.mobileToggle} aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => { setMobileOpen(previous => !previous); setMobileGroup(null); }}>
+          <span>{mobileOpen ? "Cerrar" : "Menú"}</span>{mobileOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+        </button>
       </div>
     </div>
     <nav id="mobile-navigation" aria-label="Navegación móvil" className={styles.mobileNav} hidden={!mobileOpen}>
       <p className={styles.mobileHeading}>Explora Alquimia Jurídica</p>
-      <Link href="/" className={styles.mobileLink} aria-current={pathname === "/" ? "page" : undefined} onClick={closeAll}>Inicio<ArrowRight size={18} aria-hidden="true"/></Link>
+      <Link href="/" className={styles.mobileLink} aria-current={pathname === "/" ? "page" : undefined} onClick={closeAll}>Inicio<ArrowRight size={18} aria-hidden="true" /></Link>
       {navigationGroups.map(group => <div key={group.id} className={styles.mobileGroup}>
-        <button type="button" className={styles.mobileLink} data-active={group.paths.some(path => isNavigationPath(pathname,path)) || undefined} aria-expanded={mobileGroup === group.id} aria-controls={`mobile-panel-${group.id}`} onClick={() => setMobileGroup(previous => previous === group.id ? null : group.id)}>{group.label}<ChevronDown size={20} aria-hidden="true"/></button>
-        <div id={`mobile-panel-${group.id}`} hidden={mobileGroup !== group.id}>{mobileGroup === group.id && <GroupPanel group={group} pathname={pathname} onNavigate={closeAll} mobile/>}</div>
+        <button type="button" className={styles.mobileLink} data-active={group.paths.some(path => isNavigationPath(pathname, path)) || undefined} aria-expanded={mobileGroup === group.id} aria-controls={`mobile-panel-${group.id}`} onClick={() => setMobileGroup(previous => previous === group.id ? null : group.id)}>{group.label}<ChevronDown size={20} aria-hidden="true" /></button>
+        <div id={`mobile-panel-${group.id}`} hidden={mobileGroup !== group.id}>{mobileGroup === group.id && <GroupPanel group={group} pathname={pathname} onNavigate={closeAll} mobile />}</div>
       </div>)}
-      <Link href="/contacto" className={styles.mobileContact} onClick={closeAll}><CalendarDays size={19} aria-hidden="true"/> Solicitar consulta <ArrowUpRight size={17} aria-hidden="true"/></Link>
+      <Link href="/contacto" className={styles.mobileContact} onClick={closeAll}><CalendarDays size={19} aria-hidden="true" /> Solicitar consulta <ArrowUpRight size={17} aria-hidden="true" /></Link>
     </nav>
   </header>;
 }
 
 export function Header() {
   const pathname = usePathname() ?? "/";
-  return <HeaderNavigation key={pathname} pathname={pathname}/>;
+  return <HeaderNavigation key={pathname} pathname={pathname} />;
 }

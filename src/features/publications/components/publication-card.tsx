@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, Fingerprint, Landmark, Microscope } from "lucide-react";
-import { publicationCategories, type Publication } from "@/src/content/publications";
+import { publicationCategories, type Publication } from "@/content/publications";
 import styles from "./publications.module.css";
 
 const categoryIcons = { ethics: BookOpen, research: Fingerprint, legislation: Landmark, technology: Microscope };

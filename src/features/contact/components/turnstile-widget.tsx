@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 type Turnstile = {
   render(container: HTMLElement, options: {
-    sitekey: string; action: string; theme: "light"; size: "flexible" | "compact";
+    sitekey: string; action: string; theme: "light" | "dark" | "auto"; size: "flexible" | "compact";
     callback: (token: string) => void;
     "expired-callback": () => void;
     "error-callback": () => void;
@@ -21,7 +21,7 @@ export function TurnstileWidget({ siteKey, onToken }: { siteKey: string; onToken
     const api = getWidget();
     if (!ready || !container.current || !api) return;
     const id = api.render(container.current, {
-      sitekey: siteKey, action: "contact", theme: "light", size: window.innerWidth <= 480 ? "compact" : "flexible",
+      sitekey: siteKey, action: "contact", theme: "auto", size: window.innerWidth <= 480 ? "compact" : "flexible",
       callback: (token) => { setFailed(false); onToken(token); },
       "expired-callback": () => onToken(""),
       "error-callback": () => { onToken(""); setFailed(true); },

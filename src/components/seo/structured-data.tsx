@@ -1,5 +1,5 @@
-import { getSeoConfig } from "@/src/config/seo";
-import { createBreadcrumbData, createOrganizationGraph, serializeStructuredData, type Breadcrumb } from "@/src/lib/seo/structured-data";
+import { getSeoConfig } from "@/config/seo";
+import { createBreadcrumbData, createOrganizationGraph, serializeStructuredData, type Breadcrumb } from "@/lib/seo/structured-data";
 
 function JsonLd({ data }: Readonly<{ data: object }>) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeStructuredData(data) }} />;

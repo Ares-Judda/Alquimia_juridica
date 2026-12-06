@@ -24,13 +24,13 @@ test("el mega menú muestra todas las especialidades y navega a la ficha", async
   await expect(panel).toBeHidden();
 });
 
-test("el menú se cierra al hacer clic fuera y los paneles no se superponen", async ({page}) => {
-  await page.setViewportSize({width: 1440, height: 900});
+test("el menú se cierra al hacer clic fuera y los paneles no se superponen", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Navegación principal" });
-  await nav.getByRole("button", {name: "Servicios", exact: true}).click();
+  await nav.getByRole("button", { name: "Servicios", exact: true }).click();
   await expect(page.locator("#desktop-panel-legal")).toBeVisible();
-  await nav.getByRole("button", {name: "Nosotros", exact: true}).click();
+  await nav.getByRole("button", { name: "Nosotros", exact: true }).click();
   await expect(page.locator("#desktop-panel-legal")).toBeHidden();
   await expect(page.locator("#desktop-panel-about")).toBeVisible();
   const panel = await page.locator("#desktop-panel-about").boundingBox();
@@ -40,36 +40,36 @@ test("el menú se cierra al hacer clic fuera y los paneles no se superponen", as
   await expect(page.locator("#desktop-panel-about")).toBeHidden();
 });
 
-test("el menú móvil permite consultar especialidades sin desbordar el viewport", async ({page}) => {
-  await page.emulateMedia({reducedMotion:"reduce"});
-  for (const width of [320,390,768,1024]) {
-    await page.setViewportSize({width,height:844});
+test("el menú móvil permite consultar especialidades sin desbordar el viewport", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [320, 390, 768, 1024]) {
+    await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
-    await page.getByRole("button", {name:"Abrir menú"}).click();
-    const nav = page.getByRole("navigation", {name:"Navegación móvil"});
-    await nav.getByRole("button", {name:"Peritajes",exact:true}).click();
-    await expect(nav.getByRole("link", {name:"Grafoscopía",exact:true})).toBeVisible();
-    const sizes = await page.evaluate(() => ({width:document.documentElement.clientWidth, scroll:document.documentElement.scrollWidth}));
+    await page.getByRole("button", { name: "Abrir menú" }).click();
+    const nav = page.getByRole("navigation", { name: "Navegación móvil" });
+    await nav.getByRole("button", { name: "Peritajes", exact: true }).click();
+    await expect(nav.getByRole("link", { name: "Grafoscopía", exact: true })).toBeVisible();
+    const sizes = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
     expect(sizes.scroll).toBeLessThanOrEqual(sizes.width + 1);
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("button",{name:"Abrir menú"})).toBeFocused();
+    await expect(page.getByRole("button", { name: "Abrir menú" })).toBeFocused();
   }
 });
 
-test("el panel de servicios permite preseleccionar una solicitud jurídica", async ({page}) => {
-  await page.setViewportSize({width:1440,height:900});
+test("el panel de servicios permite preseleccionar una solicitud jurídica", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await page.getByRole("navigation", {name:"Navegación principal"}).getByRole("button",{name:"Servicios",exact:true}).click();
-  await page.locator("#desktop-panel-legal").getByRole("link",{name:/Contratos y convenios/}).click();
+  await page.getByRole("navigation", { name: "Navegación principal" }).getByRole("button", { name: "Servicios", exact: true }).click();
+  await page.locator("#desktop-panel-legal").getByRole("link", { name: /Contratos y convenios/ }).click();
   await expect(page).toHaveURL(/\/contacto\?area=legal&specialty=legal-2$/);
   await expect(page.getByLabel("Área de atención")).toHaveValue("legal");
   await expect(page.getByLabel("Especialidad")).toHaveValue("legal-2");
 });
 
-test("auditoría de accesibilidad del mega menú abierto", async ({page}) => {
-  await page.setViewportSize({width:1440,height:900});
+test("auditoría de accesibilidad del mega menú abierto", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await page.getByRole("navigation",{name:"Navegación principal"}).getByRole("button",{name:"Peritajes",exact:true}).click();
-  const results = await new AxeBuilder({page}).include("header").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
-  expect(results.violations.map(({id,nodes})=>({id,targets:nodes.map(node=>node.target)}))).toEqual([]);
+  await page.getByRole("navigation", { name: "Navegación principal" }).getByRole("button", { name: "Peritajes", exact: true }).click();
+  const results = await new AxeBuilder({ page }).include("header").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  expect(results.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) }))).toEqual([]);
 });

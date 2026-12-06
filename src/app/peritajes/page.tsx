@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { createPageMetadata } from "@/src/lib/seo/metadata";
-import { ServicePageHeading } from "@/src/features/services/components/service-page-heading";
-import { ForensicCatalog } from "@/src/features/services/components/forensic-catalog";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { ServicePageHeading } from "@/features/services/components/service-page-heading";
+import { ForensicCatalog } from "@/features/services/components/forensic-catalog";
 
 export const metadata: Metadata = createPageMetadata({ title: "Servicios periciales", description: "Explora las especialidades periciales de Alquimia Jurídica y consulta su disponibilidad.", path: "/peritajes" });
 

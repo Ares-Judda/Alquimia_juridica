@@ -78,7 +78,7 @@ export function InstitutionalHistory() {
           <p className="eyebrow">Trayectoria institucional</p>
           <h2 id="history-heading">Del conocimiento compartido a una nueva presencia digital.</h2>
           <span className="gold-rule" aria-hidden="true" />
-          <p>La nueva plataforma reúne la propuesta jurídica y pericial del despacho y retoma el trabajo de sus sitios anteriores, con una organización actualizada y una navegación más clara.</p>
+          <p>Alquimia Jurídica reúne la práctica del derecho, el análisis pericial y la difusión del conocimiento especializado en un mismo espacio.</p>
           <a className="service-link" href={institutional.legacySite}>Consultar el sitio histórico <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
         <div className={styles.historySteps}>

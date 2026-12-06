@@ -21,11 +21,11 @@ export function parseSiteOrigin(value: string | undefined): string | undefined {
     const url = new URL(value.trim());
     const host = url.hostname.toLowerCase();
     if (url.protocol !== "https:" || url.username || url.password ||
-        url.pathname !== "/" || url.search || url.hash || url.port ||
-        !host.includes(".") || host.endsWith(".localhost") || host.endsWith(".local") ||
-        host.endsWith(".test") || host.endsWith(".invalid") || host.endsWith(".example") ||
-        host === "example.com" || host === "example.org" || host === "example.net" ||
-        /^\d+\.\d+\.\d+\.\d+$/.test(host)) return undefined;
+      url.pathname !== "/" || url.search || url.hash || url.port ||
+      !host.includes(".") || host.endsWith(".localhost") || host.endsWith(".local") ||
+      host.endsWith(".test") || host.endsWith(".invalid") || host.endsWith(".example") ||
+      host === "example.com" || host === "example.org" || host === "example.net" ||
+      /^\d+\.\d+\.\d+\.\d+$/.test(host)) return undefined;
     return url.origin;
   } catch {
     return undefined;

@@ -1,0 +1,153 @@
+﻿Estado,Ruta original,Ruta final
+Modificado,.github/workflows/quality.yml,.github/workflows/quality.yml
+Modificado,.gitignore,.gitignore
+Modificado,AGENTS.md,AGENTS.md
+Movido sin cambios,README-EDITORIAL-09-5.md,docs/history/README-EDITORIAL-09-5.md
+Movido sin cambios,README-EDITORIAL-09-6.md,docs/history/README-EDITORIAL-09-6.md
+Movido sin cambios,README-EXPERIENCIA-VISUAL.md,docs/history/README-EXPERIENCIA-VISUAL.md
+Movido sin cambios,README-FASE-01.md,docs/history/README-FASE-01.md
+Movido sin cambios,README-FASE-02.md,docs/history/README-FASE-02.md
+Movido sin cambios,README-FASE-03.md,docs/history/README-FASE-03.md
+Movido sin cambios,README-FASE-04.md,docs/history/README-FASE-04.md
+Movido sin cambios,README-FASE-05.md,docs/history/README-FASE-05.md
+Movido sin cambios,README-FASE-06.md,docs/history/README-FASE-06.md
+Movido sin cambios,README-FASE-07.md,docs/history/README-FASE-07.md
+Movido sin cambios,README-FASE-08.md,docs/history/README-FASE-08.md
+Movido sin cambios,README-FASE-09.md,docs/history/README-FASE-09.md
+Movido sin cambios,README-FIX-INSTANT.md,docs/history/README-FIX-INSTANT.md
+Movido sin cambios,README-INTEGRACION-IUSFORENCIS.md,docs/history/README-INTEGRACION-IUSFORENCIS.md
+Movido sin cambios,README-PREMIUM-09-3.md,docs/history/README-PREMIUM-09-3.md
+Movido sin cambios,README-THEME-MOTION-09-4.md,docs/history/README-THEME-MOTION-09-4.md
+Modificado,README.md,README.md
+Consolidado,contact.env.example,.env.example
+Modificado,docs/quality/acceptance.md,docs/quality/acceptance.md
+Eliminado,docs/quality/next-config.example.txt,
+Modificado,eslint.config.mjs,eslint.config.mjs
+Modificado,next.config.ts,next.config.ts
+Modificado,package-lock.json,package-lock.json
+Modificado,package.json,package.json
+Sin cambios,playwright.config.ts,playwright.config.ts
+Eliminado,public/file.svg,
+Eliminado,public/globe.svg,
+Sin cambios,public/images/hero/legal-forensic-cinematic.webp,public/images/hero/legal-forensic-cinematic.webp
+Eliminado,public/images/hero/legal-forensic.webp,
+Sin cambios,public/images/seo/institutional-logo.png,public/images/seo/institutional-logo.png
+Sin cambios,public/images/seo/social-preview.jpg,public/images/seo/social-preview.jpg
+Sin cambios,public/images/team/julietina-rivera.webp,public/images/team/julietina-rivera.webp
+Sin cambios,public/logos/crest-transparent.webp,public/logos/crest-transparent.webp
+Eliminado,public/logos/crest.webp,
+Eliminado,public/next.svg,
+Sin cambios,public/textures/forensic-owl.webp,public/textures/forensic-owl.webp
+Sin cambios,public/textures/paper-grain.webp,public/textures/paper-grain.webp
+Eliminado,public/vercel.svg,
+Eliminado,public/window.svg,
+Modificado,scripts/check-seo.mjs,scripts/check-seo.mjs
+Consolidado,seo.env.example,.env.example
+Modificado,src/app/api/contact/route.ts,src/app/api/contact/route.ts
+Sin cambios,src/app/apple-icon.png,src/app/apple-icon.png
+Modificado,src/app/capacitacion/[slug]/page.tsx,src/app/capacitacion/[slug]/page.tsx
+Modificado,src/app/capacitacion/page.tsx,src/app/capacitacion/page.tsx
+Modificado,src/app/contacto/page.tsx,src/app/contacto/page.tsx
+Sin cambios,src/app/error.tsx,src/app/error.tsx
+Modificado,src/app/experience.css,src/app/experience.css
+Sin cambios,src/app/favicon.ico,src/app/favicon.ico
+Modificado,src/app/globals.css,src/app/globals.css
+Sin cambios,src/app/layout.tsx,src/app/layout.tsx
+Modificado,src/app/nosotros/equipo/page.tsx,src/app/nosotros/equipo/page.tsx
+Modificado,src/app/nosotros/page.tsx,src/app/nosotros/page.tsx
+Sin cambios,src/app/not-found.tsx,src/app/not-found.tsx
+Modificado,src/app/page.tsx,src/app/page.tsx
+Sin cambios,src/app/peritajes/[slug]/page.tsx,src/app/peritajes/[slug]/page.tsx
+Modificado,src/app/peritajes/page.tsx,src/app/peritajes/page.tsx
+Modificado,src/app/publicaciones/[slug]/page.tsx,src/app/publicaciones/[slug]/page.tsx
+Modificado,src/app/publicaciones/page.tsx,src/app/publicaciones/page.tsx
+Modificado,src/app/robots.ts,src/app/robots.ts
+Modificado,src/app/route-state.module.css,src/app/route-state.module.css
+Modificado,src/app/servicios/page.tsx,src/app/servicios/page.tsx
+Modificado,src/app/sitemap.ts,src/app/sitemap.ts
+Modificado,src/components/experience/site-experience.tsx,src/components/experience/site-experience.tsx
+Sin cambios,src/components/experience/theme-store.ts,src/components/experience/theme-store.ts
+Sin cambios,src/components/experience/theme-toggle.tsx,src/components/experience/theme-toggle.tsx
+Sin cambios,src/components/layout/detail-loading.tsx,src/components/layout/detail-loading.tsx
+Modificado,src/components/layout/footer.module.css,src/components/layout/footer.module.css
+Modificado,src/components/layout/footer.tsx,src/components/layout/footer.tsx
+Modificado,src/components/layout/header.module.css,src/components/layout/header.module.css
+Modificado,src/components/layout/header.tsx,src/components/layout/header.tsx
+Modificado,src/components/layout/navigation-content.ts,src/components/layout/navigation-content.ts
+Modificado,src/components/seo/structured-data.tsx,src/components/seo/structured-data.tsx
+Eliminado,src/config/navigation.ts,
+Sin cambios,src/config/security-headers.ts,src/config/security-headers.ts
+Modificado,src/config/seo.ts,src/config/seo.ts
+Sin cambios,src/content/institutional.ts,src/content/institutional.ts
+Sin cambios,src/content/legacy-profile.ts,src/content/legacy-profile.ts
+Sin cambios,src/content/publications.ts,src/content/publications.ts
+Modificado,src/content/services.ts,src/content/services.ts
+Sin cambios,src/content/training.ts,src/content/training.ts
+Modificado,src/features/contact/components/contact-form.tsx,src/features/contact/components/contact-form.tsx
+Modificado,src/features/contact/components/contact.module.css,src/features/contact/components/contact.module.css
+Modificado,src/features/contact/components/turnstile-widget.tsx,src/features/contact/components/turnstile-widget.tsx
+Movido y modificado,src/features/contact/lib/contact-config.ts,src/features/contact/server/contact-config.ts
+Movido y modificado,src/features/contact/lib/contact-delivery.ts,src/features/contact/server/contact-delivery.ts
+Modificado,src/features/contact/lib/contact-options.ts,src/features/contact/lib/contact-options.ts
+Sin cambios,src/features/contact/lib/contact-schema.ts,src/features/contact/lib/contact-schema.ts
+Modificado,src/features/home/components/audience-pathways.module.css,src/features/home/components/audience-pathways.module.css
+Sin cambios,src/features/home/components/audience-pathways.tsx,src/features/home/components/audience-pathways.tsx
+Modificado,src/features/home/components/experience-sections.tsx,src/features/home/components/experience-sections.tsx
+Modificado,src/features/home/components/experience.module.css,src/features/home/components/experience.module.css
+Modificado,src/features/home/components/forensic-explorer.tsx,src/features/home/components/forensic-explorer.tsx
+Modificado,src/features/home/components/hero-section.tsx,src/features/home/components/hero-section.tsx
+Modificado,src/features/home/components/home-motion.tsx,src/features/home/components/home-motion.tsx
+Modificado,src/features/home/components/home-sections.tsx,src/features/home/components/home-sections.tsx
+Modificado,src/features/institutional/components/institutional-sections.tsx,src/features/institutional/components/institutional-sections.tsx
+Modificado,src/features/institutional/components/institutional.module.css,src/features/institutional/components/institutional.module.css
+Modificado,src/features/institutional/components/legacy-profile.module.css,src/features/institutional/components/legacy-profile.module.css
+Modificado,src/features/institutional/components/legacy-profile.tsx,src/features/institutional/components/legacy-profile.tsx
+Modificado,src/features/publications/components/publication-card.tsx,src/features/publications/components/publication-card.tsx
+Modificado,src/features/publications/components/publication-catalog.tsx,src/features/publications/components/publication-catalog.tsx
+Modificado,src/features/publications/components/publication-sections.tsx,src/features/publications/components/publication-sections.tsx
+Modificado,src/features/publications/components/publications.module.css,src/features/publications/components/publications.module.css
+Modificado,src/features/publications/lib/publication-search.ts,src/features/publications/lib/publication-search.ts
+Sin cambios,src/features/services/components/forensic-catalog.tsx,src/features/services/components/forensic-catalog.tsx
+Modificado,src/features/services/components/service-page-heading.tsx,src/features/services/components/service-page-heading.tsx
+Modificado,src/features/services/lib/forensic-search.ts,src/features/services/lib/forensic-search.ts
+Modificado,src/features/training/components/training-catalog.tsx,src/features/training/components/training-catalog.tsx
+Modificado,src/features/training/components/training-sections.tsx,src/features/training/components/training-sections.tsx
+Modificado,src/features/training/components/training.module.css,src/features/training/components/training.module.css
+Modificado,src/lib/seo/metadata.ts,src/lib/seo/metadata.ts
+Modificado,src/lib/seo/routes.ts,src/lib/seo/routes.ts
+Modificado,src/lib/seo/structured-data.ts,src/lib/seo/structured-data.ts
+Sin cambios,tests/accessibility/audit.spec.ts,tests/accessibility/audit.spec.ts
+Sin cambios,tests/accessibility/dark-theme.spec.ts,tests/accessibility/dark-theme.spec.ts
+Sin cambios,tests/e2e/contact.spec.ts,tests/e2e/contact.spec.ts
+Sin cambios,tests/e2e/editorial-design.spec.ts,tests/e2e/editorial-design.spec.ts
+Sin cambios,tests/e2e/editorial-shell.spec.ts,tests/e2e/editorial-shell.spec.ts
+Sin cambios,tests/e2e/home-experience.spec.ts,tests/e2e/home-experience.spec.ts
+Modificado,tests/e2e/legacy-integration.spec.ts,tests/e2e/legacy-integration.spec.ts
+Sin cambios,tests/e2e/navigation.spec.ts,tests/e2e/navigation.spec.ts
+Modificado,tests/e2e/premium-navigation.spec.ts,tests/e2e/premium-navigation.spec.ts
+Sin cambios,tests/e2e/theme-motion.spec.ts,tests/e2e/theme-motion.spec.ts
+Sin cambios,tests/unit/contact.test.ts,tests/unit/contact.test.ts
+Modificado,tests/unit/legacy-integration.test.ts,tests/unit/legacy-integration.test.ts
+Sin cambios,tests/unit/publications.test.ts,tests/unit/publications.test.ts
+Sin cambios,tests/unit/security-seo.test.ts,tests/unit/security-seo.test.ts
+Modificado,tsconfig.json,tsconfig.json
+Modificado,vitest.config.ts,vitest.config.ts
+Nuevo,,.editorconfig
+Nuevo,,.env.example
+Nuevo,,.gitattributes
+Nuevo,,.github/dependabot.yml
+Nuevo,,.nvmrc
+Nuevo,,docs/architecture.md
+Nuevo,,docs/history/README.md
+Nuevo,,docs/inventory.csv
+Nuevo,,docs/inventory.md
+Nuevo,,docs/migration.md
+Nuevo,,docs/operations.md
+Nuevo,,docs/quality/refactor-validation.md
+Nuevo,,docs/security.md
+Nuevo,,src/features/contact/server/contact-handler.ts
+Nuevo,,src/features/contact/server/contact-policy.ts
+Nuevo,,src/features/training/lib/training-search.ts
+Nuevo,,src/lib/search/normalize.ts
+Nuevo,,tests/unit/contact-handler.test.ts
+Nuevo,,tests/unit/search.test.ts

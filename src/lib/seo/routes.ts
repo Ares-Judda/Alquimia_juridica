@@ -1,6 +1,6 @@
-import { forensicServices } from "@/src/content/services";
-import { trainingEvents } from "@/src/content/training";
-import { publications } from "@/src/content/publications";
+import { forensicServices } from "@/content/services";
+import { trainingEvents } from "@/content/training";
+import { publications } from "@/content/publications";
 
 export function getPublicRoutes(): readonly string[] {
   return [...new Set([

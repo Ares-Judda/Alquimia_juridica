@@ -1,7 +1,17 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, GraduationCap, UsersRound } from "lucide-react";
-import { trainingAreas } from "@/src/content/training";
-import styles from "./training.module.css";
+import { trainingAreas } from "@/content/training";
+const styles = {
+  areas: "training-areas",
+  areaIntro: "training-area-intro",
+  areaGrid: "training-area-grid",
+  areaCard: "training-area-card",
+  preview: "training-preview",
+  previewGrid: "training-preview-grid",
+  previewArt: "training-preview-art",
+  previewRule: "training-preview-rule",
+  previewCopy: "training-preview-copy",
+};
 
 const icons = [BookOpen, GraduationCap, UsersRound] as const;
 

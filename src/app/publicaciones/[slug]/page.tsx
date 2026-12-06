@@ -34,7 +34,7 @@ async function PublicationDetailContent({ params }: Props) {
   if (!publication) notFound();
   const related = publications.filter((item) => item.slug !== publication.slug).slice(0, 2);
   return <>
-      <BreadcrumbJsonLd items={[{ name: "Inicio", path: "/" }, { name: "Publicaciones", path: "/publicaciones" }, { name: publication.title, path: `/publicaciones/${publication.slug}` }]} />
+    <BreadcrumbJsonLd items={[{ name: "Inicio", path: "/" }, { name: "Publicaciones", path: "/publicaciones" }, { name: publication.title, path: `/publicaciones/${publication.slug}` }]} />
     <ServicePageHeading title={publication.title} description={publication.description} parent={{ label: "Publicaciones", href: "/publicaciones" }} />
     <section className="light-section section-spacing" aria-label="Contenido de la publicación"><div className="site-container detail-grid">
       <article className={styles.article}>

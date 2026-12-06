@@ -26,7 +26,7 @@ export function HeroSection() {
           </div>
         </div>
       </div>
-      <div className={`site-container ${styles.heroBottom}`}><a href="#servicios" className={styles.scrollCue}><ArrowDown size={17} aria-hidden="true"/> Explorar áreas de atención</a><span className={styles.heroSignature}>DERECHO <span aria-hidden="true">/</span> CIENCIA <span aria-hidden="true">/</span> ESTRATEGIA</span></div>
+      <div className={`site-container ${styles.heroBottom}`}><a href="#servicios" className={styles.scrollCue}><ArrowDown size={17} aria-hidden="true" /> Explorar áreas de atención</a><span className={styles.heroSignature}>DERECHO <span aria-hidden="true">/</span> CIENCIA <span aria-hidden="true">/</span> ESTRATEGIA</span></div>
     </section>
   );
 }
