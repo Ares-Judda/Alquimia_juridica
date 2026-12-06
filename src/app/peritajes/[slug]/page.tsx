@@ -26,7 +26,7 @@ export default async function ForensicDetailPage({ params }: Props) {
       <section className="light-section section-spacing" aria-labelledby="scope-heading">
         <div className="site-container detail-grid">
           <article className="detail-copy"><p className="eyebrow">{forensicCategories[service.category]}</p><h2 id="scope-heading">Aspectos que puede comprender el análisis</h2><ul className="detail-list">{service.scope.map((item) => <li key={item}><Check size={19} aria-hidden="true" /><span>{item}</span></li>)}</ul><p>La metodología y el alcance dependen del objetivo de la consulta, de los elementos disponibles y de la valoración profesional. No se garantiza un resultado determinado.</p><Link href="/peritajes" className="service-link"><ArrowLeft size={18} aria-hidden="true" /> Volver a las especialidades</Link></article>
-          <aside className="detail-aside"><p className="eyebrow">Atención profesional</p><h2>¿Necesitas orientación?</h2><p>Consulta con el despacho la viabilidad, disponibilidad y condiciones del servicio.</p><Link href="/#contacto" className="button button-gold">Solicitar información <ArrowRight size={18} aria-hidden="true" /></Link></aside>
+          <aside className="detail-aside"><p className="eyebrow">Atención profesional</p><h2>¿Necesitas orientación?</h2><p>Consulta con el despacho la viabilidad, disponibilidad y condiciones del servicio.</p><Link href={`/contacto?area=forensic&specialty=${encodeURIComponent(service.slug)}`} className="button button-gold">Solicitar información <ArrowRight size={18} aria-hidden="true" /></Link></aside>
         </div>
       </section>
     </main>

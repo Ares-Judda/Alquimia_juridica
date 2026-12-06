@@ -1,0 +1,9 @@
+/* Conserva el menú compacto hasta que todas las rutas quepan cómodamente. */
+@media (min-width: 1280px) and (max-width: 1499px) {
+  .expandedNavigation :global(.desktop-nav), .expandedNavigation :global(.header-cta) { display: none; }
+  .expandedNavigation :global(.menu-toggle) { display: grid; }
+  .expandedNavigation :global(.mobile-nav):not([hidden]) { display: grid; }
+}
+@media (min-width: 1500px) {
+  .expandedNavigation :global(.desktop-nav) { gap: clamp(12px, 1.1vw, 19px); }
+}

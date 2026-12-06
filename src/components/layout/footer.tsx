@@ -11,7 +11,9 @@ export function Footer() {
           <Link href="/servicios">Servicios jurídicos</Link>
           <Link href="/peritajes">Peritajes</Link>
           <Link href="/capacitacion">Capacitación y eventos</Link>
-          <Link href="/#contacto">Contacto</Link>
+          <Link href="/publicaciones">Publicaciones</Link>
+          <Link href="/publicaciones#biblioteca">Biblioteca jurídica</Link>
+          <Link href="/contacto">Contacto</Link>
         </nav>
         <p>Alquimia Jurídica</p>
       </div>

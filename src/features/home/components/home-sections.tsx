@@ -1,3 +1,4 @@
+import { PublicationsPreview } from "@/src/features/publications/components/publication-sections";
 import { TrainingPreview } from "@/src/features/training/components/training-sections";
 import Link from "next/link";
 import { InstitutionalPreview } from "@/src/features/institutional/components/institutional-sections";
@@ -6,7 +7,7 @@ import { ArrowRight, Scale, FlaskConical, FileSearch, Search, Microscope, Clipbo
 const services = [
   { title: "Asesoría y representación jurídica", description: "Orientación legal, contratos, convenios y atención de asuntos jurídicos.", icon: Scale, href: "/servicios" },
   { title: "Servicios periciales", description: "Análisis especializado de documentos, firmas, huellas y otros elementos de prueba.", icon: FlaskConical, href: "/peritajes" },
-  { title: "Consultoría y análisis de prueba", description: "Evaluación de información jurídica y técnica para orientar la estrategia del caso.", icon: FileSearch, href: "/#contacto" },
+  { title: "Consultoría y análisis de prueba", description: "Evaluación de información jurídica y técnica para orientar la estrategia del caso.", icon: FileSearch, href: "/contacto" },
 ];
 const steps = [
   { title: "Análisis del caso", description: "Comprender la situación y sus necesidades.", icon: Search },
@@ -41,9 +42,10 @@ export function HomeSections() {
       </section>
       <InstitutionalPreview />
       <TrainingPreview />
+      <PublicationsPreview />
       <section id="contacto" className="dark-section section-spacing" aria-labelledby="contact-heading">
         <div className="site-container about-copy">
-          <p className="eyebrow">Contacto</p><h2 id="contact-heading">Hablemos de tu caso.</h2><p>Mientras incorporamos los canales de atención oficiales, puedes consultar la página anterior del despacho.</p><a className="button button-gold" href="https://serviciosjuridicopericiales.es.tl/">Consultar sitio anterior <ArrowRight size={18} aria-hidden="true" /></a>
+          <p className="eyebrow">Contacto</p><h2 id="contact-heading">Hablemos de tu caso.</h2><p>Cuéntanos qué tipo de orientación necesitas. Te indicaremos los siguientes pasos según el servicio solicitado.</p><Link className="button button-gold" href="/contacto">Solicitar información <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
       </section>
     </>
