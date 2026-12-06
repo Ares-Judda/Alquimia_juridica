@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { DetailLoading } from "../../../components/layout/detail-loading";
 import { BreadcrumbJsonLd } from "../../../components/seo/structured-data";
 import type { Metadata } from "next";
 import { createPageMetadata } from "../../../lib/seo/metadata";
@@ -19,11 +21,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return createPageMetadata({ title: service.title, description: service.description, path: `/peritajes/${service.slug}` });
 }
 
-export default async function ForensicDetailPage({ params }: Props) {
+export default function ForensicDetailPage({ params }: Props) {
+  return (
+    <main id="contenido" tabIndex={-1}>
+      <Suspense fallback={<DetailLoading title="Especialidad pericial" description="Preparando la información técnica de la especialidad." parent={{ label: "Peritajes", href: "/peritajes" }} />}>
+        <ForensicDetailContent params={params} />
+      </Suspense>
+    </main>
+  );
+}
+
+async function ForensicDetailContent({ params }: Props) {
   const service = findForensicService((await params).slug);
   if (!service) notFound();
   return (
-    <main id="contenido" tabIndex={-1}>
+    <>
       <BreadcrumbJsonLd items={[{ name: "Inicio", path: "/" }, { name: "Peritajes", path: "/peritajes" }, { name: service.title, path: `/peritajes/${service.slug}` }]} />
       <ServicePageHeading title={service.title} description={service.description} parent={{ label: "Peritajes", href: "/peritajes" }} />
       <section className="light-section section-spacing" aria-labelledby="scope-heading">
@@ -32,6 +44,6 @@ export default async function ForensicDetailPage({ params }: Props) {
           <aside className="detail-aside"><p className="eyebrow">Atención profesional</p><h2>¿Necesitas orientación?</h2><p>Consulta con el despacho la viabilidad, disponibilidad y condiciones del servicio.</p><Link href={`/contacto?area=forensic&specialty=${encodeURIComponent(service.slug)}`} className="button button-gold">Solicitar información <ArrowRight size={18} aria-hidden="true" /></Link></aside>
         </div>
       </section>
-    </main>
+    </>
   );
 }

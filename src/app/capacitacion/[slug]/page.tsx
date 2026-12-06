@@ -1,12 +1,14 @@
-import { BreadcrumbJsonLd } from "@/src/components/seo/structured-data";
+import { Suspense } from "react";
+import { DetailLoading } from "../../../components/layout/detail-loading";
+import { BreadcrumbJsonLd } from "../../../components/seo/structured-data";
 import type { Metadata } from "next";
-import { createPageMetadata } from "@/src/lib/seo/metadata";
+import { createPageMetadata } from "../../../lib/seo/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { findTrainingEvent, trainingEvents, trainingFormats } from "@/src/content/training";
-import { ServicePageHeading } from "@/src/features/services/components/service-page-heading";
-import styles from "@/src/features/training/components/training.module.css";
+import { findTrainingEvent, trainingEvents, trainingFormats } from "../../../content/training";
+import { ServicePageHeading } from "../../../features/services/components/service-page-heading";
+import styles from "../../../features/training/components/training.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return trainingEvents.map(({ slug }) => ({ slug })); }
@@ -16,11 +18,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return createPageMetadata({ title: event.title, description: event.description, path: `/capacitacion/${event.slug}` });
 }
 
-export default async function TrainingDetailPage({ params }: Props) {
+export default function TrainingDetailPage({ params }: Props) {
+  return (
+    <main id="contenido" tabIndex={-1}>
+      <Suspense fallback={<DetailLoading title="Actividad académica" description="Preparando el programa y la información de la actividad." parent={{ label: "Capacitación", href: "/capacitacion" }} />}>
+        <TrainingDetailContent params={params} />
+      </Suspense>
+    </main>
+  );
+}
+
+async function TrainingDetailContent({ params }: Props) {
   const event = findTrainingEvent((await params).slug);
   if (!event) notFound();
   const isArchive = event.status === "archive";
-  return <main id="contenido" tabIndex={-1}>
+  return <>
       <BreadcrumbJsonLd items={[{ name: "Inicio", path: "/" }, { name: "Capacitación", path: "/capacitacion" }, { name: event.title, path: `/capacitacion/${event.slug}` }]} />
     <ServicePageHeading title={event.title} description={event.description} parent={{ label: "Capacitación", href: "/capacitacion" }} />
     <section className="light-section section-spacing" aria-labelledby="program-heading"><div className="site-container detail-grid">
@@ -36,5 +48,5 @@ export default async function TrainingDetailPage({ params }: Props) {
         <Link className="button button-gold" href="/#contacto">Solicitar información <ArrowRight size={18} aria-hidden="true" /></Link>
       </aside>
     </div></section>
-  </main>;
+  </>;
 }

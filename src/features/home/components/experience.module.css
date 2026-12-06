@@ -87,3 +87,22 @@
 @media(prefers-reduced-motion: reduce) { .panelContent { animation: none; } }
 
 .overview :focus-visible,.pillar:nth-child(2) :focus-visible { outline-color: var(--gold-light); }
+
+/* 09.3: acabados editoriales, jerarquía y profundidad sin recargar la interfaz. */
+.hero :global(.hero-shade) { background: linear-gradient(90deg,#081522fa 0%,#0c1928ee 30%,#0c1928a8 49%,#0c192822 78%); }
+.hero :global(.hero-eyebrow) { display: flex; gap: 12px; align-items: center; letter-spacing: .19em; }
+.hero :global(.hero-eyebrow)::before { content: ""; width: 26px; height: 1px; background: var(--gold-light); flex-shrink: 0; }
+.hero :global(.hero-description) { max-width: 52ch; }
+.hero :global(.hero-actions) { gap: 12px; }
+.hero :global(.hero-emblem) { filter: drop-shadow(0 0 32px #c9a46318); }
+.pillar { isolation: isolate; overflow: hidden; border-radius: 2px; background: linear-gradient(155deg,#fffdf8,#f4eee3); transition: box-shadow .3s,border-color .3s,background .3s; }
+.pillar:nth-child(2) { background: radial-gradient(ellipse at 100% 0%,#304b61,#152b42 70%); }
+.pillar::after { content: ""; position: absolute; width: 200px; aspect-ratio: 1; border: 1px solid #c9a46335; border-radius: 50%; right: -110px; top: -100px; z-index: -1; pointer-events: none; box-shadow: 0 0 0 16px #c9a46312,0 0 0 32px #c9a4630b; }
+.pillarLink svg,.panelLink svg,.indicator > svg:last-child { transition: transform .22s ease; }
+.pillarLink:hover svg,.panelLink:hover svg,.indicator:hover > svg:last-child { transform: translate(3px,-3px); }
+.explorerPanel { box-shadow: 0 12px 35px #1421330a; }
+.timeline li::after { content: ""; position: absolute; inset: -8px -10px 12px; border: 1px solid transparent; pointer-events: none; transition: border-color .2s; }
+.timeline li:hover::after { border-color: #c9a46322; }
+@media(min-width:1024px) { .methodIntro { position: sticky; top: 132px; } }
+@media(max-width:767px) { .hero :global(.hero-shade) { background: linear-gradient(180deg,#0c1928 0%,#0c1928 45%,#0c1928d9 64%,transparent 88%); } .hero :global(.hero-eyebrow) { letter-spacing: .12em; } .hero :global(.hero-eyebrow)::before { width: 16px; } }
+@media(prefers-reduced-motion:reduce) { .pillarLink:hover svg,.panelLink:hover svg,.indicator:hover > svg:last-child { transform: none; } .pillar,.timeline li::after,.pillarLink svg,.panelLink svg,.indicator > svg:last-child { transition: none; } }
