@@ -20,17 +20,17 @@ export function HomeMotion({ children }: Readonly<{ children: ReactNode }>) {
       const crest = root.querySelector<HTMLElement>(".hero-crest");
       const intro = gsap.timeline({ defaults: { duration: 0.7, ease: "power2.out" } });
       // El contenido permanece legible incluso antes de iniciar las animaciones.
-      intro.fromTo(heroItems, { y: 12, opacity: 0.72 }, { y: 0, opacity: 1, stagger: 0.09, clearProps: "transform,opacity" });
-      if (crest) intro.fromTo(crest, { y: 9, opacity: 0.8 }, { y: 0, opacity: 1, clearProps: "transform,opacity" }, 0);
+      intro.fromTo(heroItems, { y: 12 }, { y: 0, stagger: 0.09, clearProps: "transform" });
+      if (crest) intro.fromTo(crest, { y: 9 }, { y: 0, clearProps: "transform" }, 0);
 
-      const groups = root.querySelectorAll<HTMLElement>(".services-grid, .method-grid, .about-copy, .section-heading");
+      const groups = root.querySelectorAll<HTMLElement>("[data-experience-group], .section-heading, #nosotros > .site-container, [aria-labelledby=home-training-heading] > .site-container, [aria-labelledby=home-publications-heading] > .site-container");
       groups.forEach((group) => {
-        const items = Array.from(group.children);
+        const items = Array.from(group.children).filter((item) => item instanceof HTMLElement);
         if (!items.length) return;
-        gsap.fromTo(items, { y: 10, opacity: 0.85 }, {
-          y: 0, opacity: 1, duration: 0.55, stagger: 0.08, ease: "power2.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: { trigger: group, start: "top 90%", once: true },
+        gsap.fromTo(items, { y: 18 }, {
+          y: 0, duration: 0.72, stagger: 0.10, ease: "power2.out",
+          clearProps: "transform",
+          scrollTrigger: { trigger: group, start: "top 92%", once: true },
         });
       });
     });
