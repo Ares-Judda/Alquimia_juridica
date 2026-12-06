@@ -17,6 +17,7 @@ function GroupPanel({ group, pathname, onNavigate, mobile }: { group: Navigation
   return <div className={mobile ? styles.mobilePanel : styles.megaPanel}>
     <div className={styles.panelInner}>
       <div className={styles.panelIntro}>
+        <span className={styles.panelOrbit} aria-hidden="true" />
         {Icon && <Icon size={31} strokeWidth={1.25} aria-hidden="true" />}
         <span className={styles.kicker}>Alquimia Jurídica / {group.label}</span>
         <p className={styles.panelTitle}>{group.title}</p>
@@ -78,10 +79,6 @@ function HeaderNavigation({ pathname }: { pathname: string }) {
     if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) closeAll();
   }
   return <header ref={headerRef} onBlur={handleBlur} className={`site-header ${styles.header}`}>
-    <div className={styles.utility}><div className={styles.utilityInner}>
-      <span className={styles.signature}><span aria-hidden="true" className={styles.diamond}/> Derecho <span aria-hidden="true">·</span> Ciencia <span aria-hidden="true">·</span> Estrategia</span>
-      <div><Link href="/nosotros/equipo" onClick={closeAll}>Equipo profesional</Link><span className={styles.utilityDivider} aria-hidden="true"/><Link href="/contacto" onClick={closeAll}>Contacto <ArrowUpRight size={12} aria-hidden="true"/></Link></div>
-    </div></div>
     <div className={styles.mainBar}>
       <Link href="/" className={styles.brand} aria-label="Alquimia Jurídica, inicio" onClick={closeAll}>
         <Image src="/logos/crest-transparent.webp" width={323} height={421} sizes="48px" alt="" className={styles.crest}/>
@@ -98,11 +95,13 @@ function HeaderNavigation({ pathname }: { pathname: string }) {
           </div>;
         })}
       </nav>
-      <Link href="/contacto" className={styles.consult} aria-current={pathname === "/contacto" ? "page" : undefined} onClick={closeAll}><CalendarDays size={17} strokeWidth={1.7} aria-hidden="true"/><span>Solicitar consulta</span><ArrowUpRight size={15} aria-hidden="true"/></Link>
+      <div className={styles.actions}>
       <ThemeToggle />
+      <Link href="/contacto" className={styles.consult} aria-current={pathname === "/contacto" ? "page" : undefined} onClick={closeAll}><CalendarDays size={17} strokeWidth={1.7} aria-hidden="true"/><span>Solicitar consulta</span><ArrowUpRight size={15} aria-hidden="true"/></Link>
       <button type="button" ref={mobileToggle} className={styles.mobileToggle} aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => { setMobileOpen(previous => !previous); setMobileGroup(null); }}>
         <span>{mobileOpen ? "Cerrar" : "Menú"}</span>{mobileOpen ? <X size={22} aria-hidden="true"/> : <Menu size={22} aria-hidden="true"/>}
       </button>
+      </div>
     </div>
     <nav id="mobile-navigation" aria-label="Navegación móvil" className={styles.mobileNav} hidden={!mobileOpen}>
       <p className={styles.mobileHeading}>Explora Alquimia Jurídica</p>

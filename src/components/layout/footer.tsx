@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ArrowUp } from "lucide-react";
 import styles from "./footer.module.css";
 
 const footerGroups = [
@@ -13,8 +13,9 @@ export function Footer() {
   return <footer className={styles.footer}>
     <div className={`site-container ${styles.inner}`}>
       <div className={styles.upper} data-motion>
-        <div><p className={styles.kicker}>Atención jurídica y pericial</p><p className={styles.headline}>El siguiente paso <em>comienza contigo.</em></p></div>
-        <Link href="/contacto" className={styles.cta}>Solicitar orientación <ArrowRight size={19} aria-hidden="true"/></Link>
+        <div className={styles.orbit} aria-hidden="true"><span/><span/><span/></div>
+        <div className={styles.upperCopy}><p className={styles.kicker}>Atención jurídica y pericial</p><p className={styles.headline}>El siguiente paso <em>comienza contigo.</em></p></div>
+        <Link href="/contacto" className={styles.cta}>Solicitar orientación <span><ArrowRight size={20} aria-hidden="true"/></span></Link>
       </div>
       <div className={styles.body}>
         <div className={styles.identity} data-motion>
@@ -26,7 +27,7 @@ export function Footer() {
           {footerGroups.map(group=><div key={group.title} data-motion><p className={styles.groupTitle}>{group.title}</p><ul>{group.links.map(link=><li key={link.href}><Link href={link.href}>{link.label}<ArrowUpRight size={12} aria-hidden="true"/></Link></li>)}</ul></div>)}
         </nav>
       </div>
-      <div className={styles.bottom}><span>© Alquimia Jurídica · Abogados y Peritos</span><span>Información general; no sustituye una consulta profesional.</span></div>
+      <div className={styles.bottom}><span>© Alquimia Jurídica · Abogados y Peritos</span><span>Información general; no sustituye una consulta profesional.</span><a className={styles.backTop} href="#contenido">Volver arriba <ArrowUp size={16} aria-hidden="true"/></a></div>
     </div>
   </footer>;
 }

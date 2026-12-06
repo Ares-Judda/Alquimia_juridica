@@ -1,13 +1,5 @@
 .header { --nav-line: #c9a4633b; --nav-bg: #0b1725; background: #0b1725; color: var(--ivory); border-bottom: 1px solid #c9a46380; box-shadow: 0 5px 25px #07111c24; }
-.utility { display: none; background: #08131f; border-bottom: 1px solid #c9a46322; }
-.utilityInner, .mainBar { width: min(100% - 48px, 1440px); margin-inline: auto; }
-.utilityInner { min-height: 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: .66rem; color: #c9d2dd; }
-.utilityInner > div, .signature { display: flex; align-items: center; gap: 13px; }
-.signature { gap: 8px; text-transform: uppercase; letter-spacing: .15em; font-size: .62rem; color: var(--gold-light); }
-.diamond { width: 6px; height: 6px; border: 1px solid var(--gold-light); transform: rotate(45deg); margin-right: 4px; }
-.utilityInner a { display: inline-flex; align-items: center; gap: 4px; }
-.utilityInner a:hover { color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px; }
-.utilityDivider { width: 1px; height: 10px; background: #c9a46350; }
+.mainBar { width: min(100% - 48px, 1440px); margin-inline: auto; }
 .mainBar { display: flex; align-items: center; justify-content: space-between; gap: clamp(14px,2vw,34px); min-height: 90px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; text-decoration: none; }
 .crest { width: 48px; height: 63px; object-fit: contain; filter: drop-shadow(0 3px 5px #0005); }
@@ -71,7 +63,7 @@
 .mobileContact { display: flex; width: 100%; margin-top: 20px; }
 .mobileContact:focus-visible,.consult:focus-visible { outline-offset: 4px; }
 @keyframes panelEnter { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-@media (min-width:1200px) { .utility { display: block; } .mainBar { min-height: 78px; } .desktopNav { display: flex; gap: clamp(14px,1.55vw,29px); align-items: center; margin-inline: auto; } .consult { display: inline-flex; } .mobileToggle,.mobileNav { display: none !important; } }
+@media (min-width:1200px) { .mainBar { min-height: 78px; } .desktopNav { display: flex; gap: clamp(14px,1.55vw,29px); align-items: center; margin-inline: auto; } .consult { display: inline-flex; } .mobileToggle,.mobileNav { display: none !important; } }
 @media (max-width:767px) { .mainBar { width: calc(100% - 32px); min-height: 74px; gap: 8px; } .crest { width: 40px; height: 52px; } .brand { gap: 8px; } .brandName { font-size: clamp(1.38rem,5.4vw,1.7rem); } .brandSubtitle { font-size: .5rem; letter-spacing: .16em; } .mobileNav { max-height: calc(100vh - 75px); max-height: calc(100dvh - 75px); } }
 @media (max-width:370px) { .mainBar { width: calc(100% - 24px); } .mobileToggle span { display: none; } .brandName { font-size: 1.3rem; } }
 @media (prefers-reduced-motion:reduce) { .header *, .header *::before,.header *::after { transition: none !important; animation: none !important; } }
@@ -98,3 +90,66 @@
 :global(html[data-theme="light"]) .mobileNav :focus-visible { outline-color: #785517; }
 :global(html[data-theme="light"]) .mobilePanel .panelIntro :focus-visible { outline-color: #e9cd91; }
 :global(html[data-theme="light"]) .panelIntro :focus-visible { outline-color: #e9cd91; }
+
+/* 09.6: floating editorial navigation. No clipping on the sticky shell: panels remain independently scrollable. */
+.header:global(.site-header) {
+  --nav-edge: #c9a46366;
+  --nav-capsule: #ffffff08;
+  --nav-active: #c9a46320;
+  position: sticky; top: 10px; width: min(calc(100% - 32px), 1480px);
+  margin: 10px auto 12px; border: 1px solid var(--nav-edge); border-radius: 26px;
+  background: #0c1928f5; color: var(--ivory); box-shadow: 0 12px 38px #07111c26;
+}
+:global(html[data-theme="light"]) .header:global(.site-header) {
+  --nav-edge: #bda982; --nav-capsule: #eae2d780; --nav-active: #e6d9c3;
+  background: #fffdf8f5; color: #142133; box-shadow: 0 12px 36px #1421331c;
+}
+@supports (backdrop-filter: blur(18px)) { .header { backdrop-filter: blur(18px) saturate(125%); } }
+.mainBar { width: 100%; padding: 8px clamp(12px,1.5vw,22px); min-height: 76px; gap: clamp(8px,1.3vw,20px); }
+.brand { gap: 10px; }
+.crest { width: 42px; height: 55px; }
+.brandName { font-size: clamp(1.45rem,1.85vw,1.9rem); }
+.brandSubtitle { letter-spacing: .18em; }
+.actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.actions :global(.theme-toggle) { border-radius: 50%; width: 44px; height: 44px; padding: 0; flex-shrink: 0; }
+.actions :global(.theme-switch-label) { display: none; }
+.desktopNav { border: 1px solid var(--nav-edge); border-radius: 100px; background: var(--nav-capsule); padding: 4px; gap: 2px; }
+.navLink { padding: 0 clamp(8px, .85vw,14px); min-height: 42px; border-radius: 100px; font-size: .82rem; transition: color .2s, background .2s; }
+.navLink::after { display: none; }
+.navLink:is(:hover,[data-active],[aria-current="page"],[aria-expanded="true"]) { background: var(--nav-active); }
+.navLink[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--nav-edge); }
+.consult,.mobileContact { border-radius: 100px; padding-inline: 14px; }
+.consult > svg:first-child { display: none; }
+.consult > svg:last-child,.panelAction svg { transition: transform .22s ease; }
+.consult:hover > svg:last-child,.panelAction:hover svg { transform: translate(2px,-2px); }
+.disclosure { top: calc(100% + 8px); left: 0; right: 0; }
+.megaPanel { border: 1px solid var(--surface-border); border-radius: 26px; max-height: calc(100dvh - 112px); box-shadow: 0 25px 65px #08131f40; }
+.panelInner { width: 100%; gap: clamp(18px,2.8vw,42px); padding: 16px; grid-template-columns: minmax(210px,.85fr) minmax(0,2.65fr); }
+.panelIntro { border-radius: 23px 23px 72px 23px; min-height: 250px; padding: 24px; }
+.panelOrbit { position: absolute; z-index: -1; pointer-events: none; width: 220px; aspect-ratio: 1; border: 1px solid #c9a46340; border-radius: 50%; top: -105px; right: -55px; transform: rotate(-30deg); box-shadow: 0 0 0 20px #c9a4630b,0 0 0 42px #c9a46308; }
+.panelAction { border: 1px solid #c9a46380; border-radius: 100px; padding: 10px 13px; min-height: 44px; }
+.panelColumns { padding: 10px 8px 12px 0; }
+.detailLink { border-radius: 14px; padding: 10px; }
+.sectionLabel { letter-spacing: .1em; }
+.mobileToggle { border-radius: 100px; min-width: 44px; }
+.mobileNav { top: calc(100% + 8px); border: 1px solid var(--nav-edge); border-radius: 24px; padding: 16px; max-height: calc(100dvh - 110px); }
+.mobilePanel { border: 0; border-radius: 18px; margin: 6px 0 10px; }
+.mobilePanel .panelIntro { min-height: 0; border-radius: 16px 16px 38px 16px; }
+.mobilePanel .panelColumns { padding: 0; }
+.mobileLink { padding-inline: 8px; }
+.mobileContact { margin-top: 16px; }
+@media (min-width:1200px) { .mainBar { min-height: 78px; } }
+@media (max-width:1199px) { .mainBar { min-height: 70px; } }
+@media (max-width:767px) {
+ .header:global(.site-header) { width: calc(100% - 20px); top: 6px; margin-block: 6px 10px; border-radius: 22px; }
+ .mainBar { padding: 7px 10px; min-height: 64px; }
+ .brandName { font-size: clamp(1.1rem,4.7vw,1.65rem); white-space: normal; }
+ .brand { flex: 1 1 auto; min-width: 0; gap: 7px; }
+ .brandCopy { min-width: 0; }
+ .brandSubtitle { font-size: .46rem; letter-spacing: .12em; }
+ .crest { width: 34px; height: 45px; flex-shrink: 0; }
+ .actions { gap: 6px; }
+ .mobileNav { max-height: calc(100dvh - 90px); }
+}
+@media (max-width:480px) { .mobileToggle span { display: none; } }
+@media (prefers-reduced-motion:reduce) { .header *, .header *::before, .header *::after { animation: none !important; transition: none !important; } }

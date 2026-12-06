@@ -57,3 +57,11 @@
 .historySteps article { padding-block: 26px; }
 @media(min-width:1024px) { .valuesGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } .valueCard { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 8px 18px; } .valueCard svg { grid-row:span 2; } .valueCard p { grid-column:2; } }
 
+
+/* 09.6 — complementary team disciplines, rather than repeated boxed profiles. */
+.disciplineGrid { gap: var(--editorial-gap); }
+.disciplineGrid article { position: relative; isolation: isolate; border-radius: 24px 70px 24px 24px; background: radial-gradient(ellipse at 100% 0%,var(--surface-accent),var(--surface-card) 75%); }
+.disciplineGrid article:nth-child(2) { border-radius: 70px 24px 24px 24px; }
+.disciplineGrid h3 { font-size: clamp(2rem,3vw,3rem); }
+.disciplineGrid .service-link { display: inline-flex; margin-top: 14px; border: 1px solid var(--surface-border); border-radius: 100px; padding: 10px 16px; }
+.disciplineGrid .service-link:hover { background: var(--surface-hover); text-decoration: none; }
