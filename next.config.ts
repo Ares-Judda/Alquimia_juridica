@@ -1,11 +1,14 @@
 import type { NextConfig } from "next";
+import { getSecurityHeaders } from "./src/config/security-headers";
 
 const nextConfig: NextConfig = {
+
   /* config options here */
   experimental: {
     agentFeedback: true,
   },
   cacheComponents: true,
+  poweredByHeader: false,
   partialPrefetching: true,
   turbopack: {
     root: process.cwd(),
@@ -15,6 +18,14 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: getSecurityHeaders(),
+      },
+    ];
   },
 };
 
