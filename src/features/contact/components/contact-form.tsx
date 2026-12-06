@@ -41,7 +41,7 @@ export function ContactForm({ enabled, mock, privacyUrl, siteKey, initialArea, i
     finally { busy.current = false; setPending(false); setToken(""); setChallengeVersion((version) => version + 1); feedbackRef.current?.focus(); }
   }
   return <form ref={formRef} className={styles.form} onSubmit={submit} aria-labelledby="form-heading">
-    <p className="eyebrow">Atención personalizada</p><h2 id="form-heading">Solicita información</h2>
+    <p className="eyebrow">Atención personalizada</p><h2 id="form-heading" data-motion>Solicita información</h2>
     <p className={styles.muted}>Los campos marcados con * son obligatorios. No adjuntes documentos ni compartas datos sensibles, expedientes, contraseñas o información de terceros.</p>
     {mock && <p className={styles.info}>Modo de prueba local: utiliza datos ficticios. No se enviarán correos ni se contactará al despacho.</p>}
     {!enabled && <p className={styles.info}>El formulario está en preparación. El envío se habilitará cuando estén disponibles los canales oficiales y el aviso de privacidad.</p>}

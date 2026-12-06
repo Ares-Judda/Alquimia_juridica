@@ -15,3 +15,8 @@
 .description { max-width: 55ch; margin-inline: auto; line-height: 1.8; color: #d1dbe5; }
 .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
 .actions :focus-visible { outline-color: var(--gold-light); }
+
+
+/* 09.5 — Composición editorial */
+ .inner { padding: clamp(24px,4vw,56px); border-radius: var(--editorial-radius); border: 1px solid #c9a46355; background: radial-gradient(ellipse at top,#243d55,#101e2d 72%); }
+

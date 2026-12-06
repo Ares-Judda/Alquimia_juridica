@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { createPageMetadata } from "@/src/lib/seo/metadata";
+import { createPageMetadata } from "../../lib/seo/metadata";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { ArrowUpRight, Mail, MessageCircle, Scale, ShieldCheck } from "lucide-react";
-import { ServicePageHeading } from "@/src/features/services/components/service-page-heading";
-import { ContactForm } from "@/src/features/contact/components/contact-form";
-import { getContactConfig } from "@/src/features/contact/lib/contact-config";
-import { isContactArea, isValidSpecialty } from "@/src/features/contact/lib/contact-options";
-import styles from "@/src/features/contact/components/contact.module.css";
+import { ServicePageHeading } from "../../features/services/components/service-page-heading";
+import { ContactForm } from "../../features/contact/components/contact-form";
+import { getContactConfig } from "../../features/contact/lib/contact-config";
+import { isContactArea, isValidSpecialty } from "../../features/contact/lib/contact-options";
+import styles from "../../features/contact/components/contact.module.css";
 
 export const metadata: Metadata = createPageMetadata({ title: "Contacto y atención profesional", description: "Solicita información sobre asesoría jurídica, especialidades periciales y capacitación de Alquimia Jurídica.", path: "/contacto" });
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -21,7 +21,7 @@ async function ContactContent({ searchParams }: Props) {
   return <div className={`site-container ${styles.grid}`}>
     <ContactForm key={`${area}:${specialty}`} enabled={config.enabled} mock={config.mock} privacyUrl={config.privacyUrl} siteKey={config.siteKey} initialArea={area} initialSpecialty={specialty} />
     <aside className={styles.aside} aria-labelledby="channels-heading">
-      <p className="eyebrow">Alquimia Jurídica</p><h2 id="channels-heading">Cada consulta comienza con una conversación.</h2><p>Selecciona el área de atención para orientar tu solicitud. La disponibilidad, condiciones y alcance se acuerdan directamente con el despacho.</p>
+      <p className="eyebrow">Alquimia Jurídica</p><h2 id="channels-heading" data-motion>Cada consulta comienza con una conversación.</h2><p>Selecciona el área de atención para orientar tu solicitud. La disponibilidad, condiciones y alcance se acuerdan directamente con el despacho.</p>
       <div className={styles.channel}><Mail size={25} aria-hidden="true"/><div><h3>Solicitud de información</h3><p>Utiliza el formulario para iniciar el contacto.</p></div></div>
       {config.whatsapp && !config.mock && <a className={styles.channel} href={config.whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={25} aria-hidden="true"/><div><h3>WhatsApp</h3><p>Iniciar conversación con el despacho <ArrowUpRight size={15} aria-hidden="true"/></p></div></a>}
       <Link className={styles.channel} href="/peritajes"><Scale size={25} aria-hidden="true"/><div><h3>Explora nuestras especialidades</h3><p>Conoce los servicios antes de realizar tu consulta.</p></div></Link>

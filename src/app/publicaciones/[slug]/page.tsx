@@ -40,7 +40,7 @@ async function PublicationDetailContent({ params }: Props) {
       <article className={styles.article}>
         <p className="eyebrow">{publicationCategories[publication.category]} · {publication.status === "archive" ? "Archivo histórico" : "Guía de consulta"}</p>
         {publication.note && <aside className={styles.notice}><strong>Nota editorial</strong><p>{publication.note}</p></aside>}
-        {publication.sections.map((section) => <section className={styles.articleSection} key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</section>)}
+        {publication.sections.map((section) => <section className={styles.articleSection} key={section.heading}><h2 data-motion>{section.heading}</h2>{section.paragraphs.map((paragraph, index) => <p key={index} data-motion>{paragraph}</p>)}</section>)}
         <Link className="service-link" href="/publicaciones"><ArrowLeft size={17} aria-hidden="true" /> Volver a publicaciones</Link>
       </article>
       <aside className="detail-aside"><p className="eyebrow">Referencia documental</p><h2>Fuente original</h2><p>{publication.attribution}</p><a className="button button-outline" href={publication.sourceUrl}>Consultar publicación original <ExternalLink size={17} aria-hidden="true" /></a><p>Para consultar normativa y criterios actuales, visita las fuentes institucionales de la biblioteca.</p><Link className="button button-gold" href="/publicaciones#biblioteca">Ir a biblioteca jurídica</Link></aside>

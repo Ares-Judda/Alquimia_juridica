@@ -7,7 +7,7 @@ const categoryIcons = { ethics: BookOpen, research: Fingerprint, legislation: La
 
 export function PublicationCard({ publication }: { readonly publication: Publication }) {
   const Icon = categoryIcons[publication.category];
-  return <article className={styles.card}>
+  return <article data-glow className={styles.card}>
     <div className={styles.cardArt} aria-hidden="true"><span className={styles.artRing}><Icon size={52} strokeWidth={1.15} /></span><span>{publicationCategories[publication.category]}</span></div>
     <div className={styles.cardBody}>
       <div className={styles.cardMeta}><span>{publicationCategories[publication.category]}</span><span>{publication.status === "archive" ? "Archivo histórico" : "Guía de consulta"}</span></div>

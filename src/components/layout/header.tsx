@@ -7,8 +7,9 @@ import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, Menu, X, Scale, Fi
 import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { navigationGroups, isNavigationPath, type NavigationGroup } from "./navigation-content";
 import styles from "./header.module.css";
+import { ThemeToggle } from "../experience/theme-toggle";
 
-const desktopQuery = "(min-width: 1100px)";
+const desktopQuery = "(min-width: 1200px)";
 const groupIcons = { legal: Scale, forensic: Fingerprint, about: Landmark, knowledge: BookOpen };
 
 function GroupPanel({ group, pathname, onNavigate, mobile }: { group: NavigationGroup; pathname: string; onNavigate: () => void; mobile: boolean }) {
@@ -98,6 +99,7 @@ function HeaderNavigation({ pathname }: { pathname: string }) {
         })}
       </nav>
       <Link href="/contacto" className={styles.consult} aria-current={pathname === "/contacto" ? "page" : undefined} onClick={closeAll}><CalendarDays size={17} strokeWidth={1.7} aria-hidden="true"/><span>Solicitar consulta</span><ArrowUpRight size={15} aria-hidden="true"/></Link>
+      <ThemeToggle />
       <button type="button" ref={mobileToggle} className={styles.mobileToggle} aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => { setMobileOpen(previous => !previous); setMobileGroup(null); }}>
         <span>{mobileOpen ? "Cerrar" : "Menú"}</span>{mobileOpen ? <X size={22} aria-hidden="true"/> : <Menu size={22} aria-hidden="true"/>}
       </button>

@@ -12,7 +12,7 @@
 .highlights li{display:flex;align-items:center;gap:12px;font-size:.94rem;font-weight:600;color:var(--ink)}
 .highlights svg,.disciplineGrid svg{color:var(--gold-ink);flex-shrink:0}
 .action{margin-top:4px}
-.owlPanel{background:radial-gradient(ellipse at center,#fffdf7,var(--stone));color:var(--ink)}
+.owlPanel{background:radial-gradient(ellipse at center,var(--surface-raised),var(--stone));color:var(--ink)}
 .owlPanel::before{border-color:#9c794966}
 .owlPanel .emblemCaption{color:var(--gold-ink)}
 .owl{width:min(100%,300px);height:auto;object-fit:contain}
@@ -25,15 +25,15 @@
 .valueCard h3{font-size:1.7rem;line-height:1.1;font-weight:700;margin-bottom:12px}
 .valueCard p{color:#d1dbe5;font-size:.92rem;line-height:1.7}
 .historySteps{display:grid;gap:0;border-left:1px solid var(--gold);padding-left:clamp(16px,3vw,36px)}
-.historySteps article{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid #d2c5ad}
+.historySteps article{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--surface-border)}
 .historySteps article:last-child{border-bottom:0}
 .historySteps article>span{font-family:var(--font-cormorant),Georgia,serif;color:var(--gold-ink);font-size:2rem;line-height:1}
 .historySteps p,.disciplineGrid p,.profile p:not(:global(.eyebrow)),.teamNote{font-size:.94rem;color:var(--muted);line-height:1.7}
 .disciplineGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.disciplineGrid article{padding:clamp(24px,4vw,42px);background:#fffdf8;border:1px solid #d2c5ad;border-radius:6px}
+.disciplineGrid article{padding:clamp(24px,4vw,42px);background:var(--surface-card);border:1px solid var(--surface-border);border-radius:6px}
 .disciplineGrid h3{margin-top:16px}
 .profilesGrid{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
-.profile{background:#fffdf8;border:1px solid #d2c5ad;overflow:hidden;border-radius:6px;overflow-wrap:anywhere}
+.profile{background:var(--surface-card);border:1px solid var(--surface-border);overflow:hidden;border-radius:6px;overflow-wrap:anywhere}
 .portrait{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(145deg,var(--legal-blue),var(--navy));color:var(--gold-light)}
 .portraitImage{object-fit:cover;object-position:center 30%}
 .profileBody{padding:24px}
@@ -45,3 +45,15 @@
 @media(max-width:1000px){.valuesGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:767px){.editorialGrid,.historyGrid{grid-template-columns:minmax(0,1fr)}.emblemPanel{min-height:300px}.editorialGrid>.emblemPanel:first-child{order:1}.purposeGrid{gap:18px}.editorialCopy h2{text-wrap:initial}}
 @media(max-width:520px){.purposeGrid,.valuesGrid,.disciplineGrid{grid-template-columns:minmax(0,1fr)}.contactActions>a{flex:1 1 100%}}
+
+
+/* 09.5 — Composición editorial */
+ .emblemPanel { border-radius: 48% 48% var(--editorial-radius) var(--editorial-radius) / 30% 30% var(--editorial-radius) var(--editorial-radius); }
+.emblemPanel::before { border-radius: inherit; }
+.valuesGrid { gap: var(--editorial-gap); }
+.valueCard { border: 0; border-top: 1px solid #c9a46388; border-radius: 0; background: transparent; padding: 24px 8px; }
+.disciplineGrid article,.profile { border-radius: var(--editorial-radius); }
+.disciplineGrid article { background: linear-gradient(150deg,var(--surface-card),var(--surface-raised)); }
+.historySteps article { padding-block: 26px; }
+@media(min-width:1024px) { .valuesGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } .valueCard { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 8px 18px; } .valueCard svg { grid-row:span 2; } .valueCard p { grid-column:2; } }
+

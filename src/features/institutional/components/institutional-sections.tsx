@@ -10,11 +10,11 @@ export function InstitutionalPreview() {
   return (
     <section id="nosotros" className="light-section section-spacing" aria-labelledby="about-heading">
       <div className={`site-container ${styles.editorialGrid}`}>
-        <div className={styles.emblemPanel}>
+        <div className={styles.emblemPanel} data-motion>
           <Image src="/logos/crest-transparent.webp" alt="" width={323} height={421} className={styles.emblem} />
           <span className={styles.emblemCaption}>Derecho · Ciencia · Estrategia</span>
         </div>
-        <div className={styles.editorialCopy}>
+        <div className={styles.editorialCopy} data-motion>
           <p className="eyebrow">Confianza y respaldo</p>
           <h2 id="about-heading">{institutional.positioning}</h2>
           <span className="gold-rule" aria-hidden="true" />
@@ -35,9 +35,9 @@ export function InstitutionalPurpose() {
   return (
     <section className="light-section section-spacing" aria-labelledby="purpose-heading">
       <div className={`site-container ${styles.editorialGrid}`}>
-        <div className={styles.editorialCopy}>
+        <div className={styles.editorialCopy} data-motion>
           <p className="eyebrow">Nuestra identidad</p>
-          <h2 id="purpose-heading">Dos disciplinas. Un mismo propósito.</h2>
+          <h2 id="purpose-heading" data-motion>Dos disciplinas. Un mismo propósito.</h2>
           <span className="gold-rule" aria-hidden="true" />
           <p>{institutional.introduction}</p>
           <div className={styles.purposeGrid}>
@@ -45,7 +45,7 @@ export function InstitutionalPurpose() {
             <article><h3>Visión</h3><p>{institutional.vision}</p></article>
           </div>
         </div>
-        <div className={`${styles.emblemPanel} ${styles.owlPanel}`}>
+        <div className={`${styles.emblemPanel} ${styles.owlPanel}`} data-motion>
           <Image src="/textures/forensic-owl.webp" alt="" width={640} height={626} className={styles.owl} />
           <span className={styles.emblemCaption}>Observación · Conocimiento · Análisis</span>
         </div>
@@ -62,7 +62,7 @@ export function InstitutionalValues() {
         <div className={styles.valuesGrid}>
           {institutional.values.map((value, index) => {
             const Icon = valueIcons[index] ?? ShieldCheck;
-            return <article key={value.title} className={styles.valueCard}><Icon size={32} strokeWidth={1.5} aria-hidden="true" /><h3>{value.title}</h3><p>{value.description}</p></article>;
+            return <article key={value.title} className={styles.valueCard} data-glow><Icon size={32} strokeWidth={1.5} aria-hidden="true" /><h3>{value.title}</h3><p>{value.description}</p></article>;
           })}
         </div>
       </div>
@@ -74,7 +74,7 @@ export function InstitutionalHistory() {
   return (
     <section className="light-section section-spacing" aria-labelledby="history-heading">
       <div className={`site-container ${styles.historyGrid}`}>
-        <div className={styles.editorialCopy}>
+        <div className={styles.editorialCopy} data-motion>
           <p className="eyebrow">Trayectoria institucional</p>
           <h2 id="history-heading">Del conocimiento compartido a una nueva presencia digital.</h2>
           <span className="gold-rule" aria-hidden="true" />
@@ -97,13 +97,13 @@ export function ProfessionalTeam() {
       <div className="site-container">
         <div className="section-heading"><p className="eyebrow">Equipo profesional</p><h2 id="team-heading">Conocimiento desde distintas disciplinas</h2></div>
         <div className={styles.disciplineGrid}>
-          <article><Scale size={34} strokeWidth={1.5} aria-hidden="true" /><h3>Área jurídica</h3><p>Orientación legal, análisis de alternativas y atención de asuntos jurídicos.</p><Link href="/servicios" className="service-link">Servicios jurídicos <ArrowRight size={18} aria-hidden="true" /></Link></article>
-          <article><Fingerprint size={34} strokeWidth={1.5} aria-hidden="true" /><h3>Área pericial</h3><p>Conocimiento técnico y análisis especializado de elementos relevantes para cada asunto.</p><Link href="/peritajes" className="service-link">Especialidades periciales <ArrowRight size={18} aria-hidden="true" /></Link></article>
+          <article data-glow><Scale size={34} strokeWidth={1.5} aria-hidden="true" /><h3>Área jurídica</h3><p>Orientación legal, análisis de alternativas y atención de asuntos jurídicos.</p><Link href="/servicios" className="service-link">Servicios jurídicos <ArrowRight size={18} aria-hidden="true" /></Link></article>
+          <article data-glow><Fingerprint size={34} strokeWidth={1.5} aria-hidden="true" /><h3>Área pericial</h3><p>Conocimiento técnico y análisis especializado de elementos relevantes para cada asunto.</p><Link href="/peritajes" className="service-link">Especialidades periciales <ArrowRight size={18} aria-hidden="true" /></Link></article>
         </div>
         {professionals.length > 0 ? (
           <div className={styles.profilesGrid}>
             {professionals.map((person) => (
-              <article key={person.id} className={styles.profile}>
+              <article key={person.id} className={styles.profile} data-glow>
                 <div className={styles.portrait}>
                   {person.portrait ? <Image src={person.portrait} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" className={styles.portraitImage} /> : <UserRound size={70} strokeWidth={1} aria-hidden="true" />}
                 </div>
@@ -125,7 +125,7 @@ export function ProfessionalTeam() {
 export function InstitutionalContact({ showTeamLink = false }: { showTeamLink?: boolean }) {
   return (
     <section className="dark-section section-spacing" aria-labelledby="institutional-contact-heading">
-      <div className="site-container about-copy">
+      <div className="site-container about-copy" data-motion>
         <p className="eyebrow">Atención profesional</p>
         <h2 id="institutional-contact-heading">Conversemos sobre tu situación.</h2>
         <p>Conoce el alcance de nuestros servicios y solicita orientación.</p>

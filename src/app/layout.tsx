@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { getSeoConfig, siteIdentity } from "@/src/config/seo";
+import { getSeoConfig, siteIdentity } from "../config/seo";
 import { Cormorant_Garamond, Inter } from "next/font/google";
-import { Header } from "@/src/components/layout/header";
-import { Footer } from "@/src/components/layout/footer";
+import { Header } from "../components/layout/header";
+import { Footer } from "../components/layout/footer";
 import "./globals.css";
+import "./experience.css";
+import { SiteExperience } from "../components/experience/site-experience";
+import { themeBootstrap } from "../components/experience/theme-store";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const cormorant = Cormorant_Garamond({
@@ -22,8 +25,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-MX" data-scroll-behavior="smooth" className={`${inter.variable} ${cormorant.variable}`}>
+    <html suppressHydrationWarning lang="es-MX" data-scroll-behavior="smooth" className={`${inter.variable} ${cormorant.variable}`}>
+      <head><script id="alquimia-theme-init" dangerouslySetInnerHTML={{ __html: themeBootstrap }} /></head>
       <body>
+        <SiteExperience />
         <a className="skip-link" href="#contenido">Saltar al contenido</a>
         <Header />
         {children}

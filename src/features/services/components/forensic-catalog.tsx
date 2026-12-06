@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, AudioLines, Car, Dna, FileSearch, Fingerprint, PenLine, Search, ScanSearch } from "lucide-react";
+import { ArrowRight, AudioLines, Bone, Calculator, Car, Dna, FileSearch, Fingerprint, PenLine, Search, ScanSearch, Target } from "lucide-react";
 import { filterForensicServices } from "../lib/forensic-search";
 import { useState } from "react";
 import { forensicCategories, forensicServices, type ServiceCategory } from "../../../content/services";
 
-const icons = { dactiloscopia: Fingerprint, grafoscopia: PenLine, documentoscopia: FileSearch, "transito-terrestre": Car, "criminalistica-de-campo": ScanSearch, "acustica-forense": AudioLines, "genetica-forense": Dna };
+const icons = { dactiloscopia: Fingerprint, grafoscopia: PenLine, documentoscopia: FileSearch, "transito-terrestre": Car, "criminalistica-de-campo": ScanSearch, "acustica-forense": AudioLines, "genetica-forense": Dna, "antropologia-forense": Bone, "balistica-forense": Target, valuaciones: Calculator };
 
 export function ForensicCatalog() {
   const [query, setQuery] = useState("");
@@ -25,10 +25,10 @@ export function ForensicCatalog() {
           </div>
         </div>
         <p className="catalog-count" role="status">{filtered.length} {filtered.length === 1 ? "especialidad" : "especialidades"}</p>
-        <div className="catalog-grid">
+        <div className="catalog-grid forensic-editorial-grid">
           {filtered.map((item) => {
             const Icon = icons[item.slug as keyof typeof icons] ?? FileSearch;
-            return <article key={item.slug} className="catalog-card"><div className="catalog-card-top"><span className="catalog-icon"><Icon size={30} strokeWidth={1.5} aria-hidden="true" /></span><span className="catalog-category">{forensicCategories[item.category]}</span></div><h3>{item.title}</h3><p>{item.description}</p>{item.availability === "confirm" && <p><strong>Disponibilidad por confirmar</strong></p>}<Link className="service-link" href={`/peritajes/${item.slug}`} aria-label={`Conocer ${item.title}`}>Conocer especialidad <ArrowRight size={18} aria-hidden="true" /></Link></article>;
+            return <article key={item.slug} className="catalog-card forensic-entry"><div className="catalog-card-top"><span className="forensic-entry-index" aria-hidden="true">{String(forensicServices.indexOf(item) + 1).padStart(2, "0")}</span><span className="catalog-icon"><Icon size={30} strokeWidth={1.5} aria-hidden="true" /></span><span className="catalog-category">{forensicCategories[item.category]}</span></div><h3>{item.title}</h3><p>{item.description}</p>{item.availability === "confirm" && <p><strong>Disponibilidad por confirmar</strong></p>}<Link className="service-link" href={`/peritajes/${item.slug}`} aria-label={`Conocer ${item.title}`}>Conocer especialidad <ArrowRight size={18} aria-hidden="true" /></Link></article>;
           })}
         </div>
         {filtered.length === 0 && <div className="catalog-empty"><h3>No encontramos coincidencias.</h3><p>Prueba otra búsqueda o consulta todas las especialidades.</p><button type="button" className="catalog-reset" onClick={() => { setQuery(""); setCategory("all"); }}>Restablecer filtros</button></div>}

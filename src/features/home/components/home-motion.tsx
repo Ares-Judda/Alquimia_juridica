@@ -23,16 +23,7 @@ export function HomeMotion({ children }: Readonly<{ children: ReactNode }>) {
       intro.fromTo(heroItems, { y: 12 }, { y: 0, stagger: 0.09, clearProps: "transform" });
       if (crest) intro.fromTo(crest, { y: 9 }, { y: 0, clearProps: "transform" }, 0);
 
-      const groups = root.querySelectorAll<HTMLElement>("[data-experience-group], .section-heading, #nosotros > .site-container, [aria-labelledby=home-training-heading] > .site-container, [aria-labelledby=home-publications-heading] > .site-container");
-      groups.forEach((group) => {
-        const items = Array.from(group.children).filter((item) => item instanceof HTMLElement);
-        if (!items.length) return;
-        gsap.fromTo(items, { y: 18 }, {
-          y: 0, duration: 0.72, stagger: 0.10, ease: "power2.out",
-          clearProps: "transform",
-          scrollTrigger: { trigger: group, start: "top 92%", once: true },
-        });
-      });
+
     });
 
     // El parallax se limita a pantallas amplias y dispositivos con puntero preciso.
