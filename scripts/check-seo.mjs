@@ -18,14 +18,25 @@ function load(relative) {
     reportDiagnostics: true,
   });
   assert.equal(diagnostics?.filter((item) => item.category === ts.DiagnosticCategory.Error).length ?? 0, 0, filename);
-  const module = { exports: {} };
-  loaded.set(filename, module);
-  const run = vm.runInThisContext(`(function (module, exports, require) { ${outputText}\n})`, { filename });
-  run(module, module.exports, (specifier) => {
-    assert.ok(specifier.startsWith("@/"), `Unexpected import: ${specifier}`);
-    return load(specifier.slice(2));
+  const loadedModule = { exports: {} };
+  loaded.set(filename, loadedModule);
+
+  const run = vm.runInThisContext(
+    `(function (module, exports, require) { ${outputText}\n})`,
+    { filename }
+  );
+
+  run(loadedModule, loadedModule.exports, (specifier) => {
+    assert.ok(
+      specifier.startsWith("@/"),
+      `Unexpected import: ${specifier}`
+    );
+
+    const relativePath = specifier.slice(2).replace(/^src\//, "");
+    return load(relativePath);
   });
-  return module.exports;
+
+  return loadedModule.exports;
 }
 
 const { parseSiteOrigin, getSeoConfig, absoluteSiteUrl } = load("config/seo");
